@@ -1,10 +1,10 @@
-# Nattachai Atchariyakul | ggsk.dev
+# Nattachai Atchariyakul (GGSK Studio) — ggsk.dev
 
-> Portfolio of Nattachai Atchariyakul, Cyber Security Specialist & Full Stack Engineer. Focus: threat intelligence, threat hunting, threat analysis, secure networks and AI prompt engineering. The whole portfolio is one static page; every section below is plain HTML.
+> Freelance portfolio of Nattachai Atchariyakul (B.Eng. Computer Engineering, ISC2 CC certified). Available for web application development, AI workflow automation & chatbots, short-form video editing & 3D graphics, and Roblox Studio Luau/UI/VFX development.
 
-## Sections
+## Services & Sections
 
-- [Skills](https://ggsk.dev/#skills): Threat Intelligence (level 95 of 99), Threat Analysis (94), Threat Hunting (92), Secure Networks & Infrastructure (90), AI Prompt Engineering (88).
-- [Projects](https://ggsk.dev/#trials): Zero-Trust Gatekeeper (Go API gateway with HashiCorp Vault), Spirit Forge SecOps Pipeline (GitHub Actions with SAST, SCA and dependency audits), Jade Vault Cache Ledger (Python and Redis with token-bucket rate limiting). Flagship: PSRU CTF challenge design.
-- [Certificates](https://ggsk.dev/#archive): ISC2 Certified in Cybersecurity (CC), CCEP, EC-Council Digital Forensics, Ethical Hacking and Network Defense Essentials, Thailand's National Cyber Exercise 2024 and 2025, Thailand Cyber Top Talent 2024, and more.
-- [Contact](https://ggsk.dev/#console): command console and contact form.
+- [Services](https://ggsk.dev/#services): Web Application, Landing Page & Dashboard (from ฿3,500 · 3–14 days); AI Agent, Chatbot & Workflow Automation (from ฿2,500 · 2–7 days); Short-Form Video Editing & 3D GFX (from ฿800 · 1–3 days); Roblox Studio Luau, UI & VFX (from ฿1,500 · 2–10 days).
+- [Case Studies](https://ggsk.dev/#projects): [Soul Hunt](https://soulhunt.ggsk.dev/) on [Roblox](https://www.roblox.com/games/74464811278655), CyberChoice & PSRU CTF Platform (Dockerized CTFd + live Projector UI), AI Automation & Automated DOCX/PDF Reporting Pipeline, [TikTok Short-Form & Blender 3D GFX](https://www.tiktok.com/@hddggsk), and ggsk.dev Lighthouse 100 Static Web Architecture.
+- [Certificates (33)](https://ggsk.dev/#certs): AttackIQ Foundations of Cyber Threat Intelligence (Oct 2026), BDE × TH AiPASS × Google for Education AI Toolkit (Aug 2026), NCSA Quantum-Era Readiness (May 2026), NCSA AI CTF 2026, ISC2 Certified in Cybersecurity (CC), NCSA CCEP, Threat Hunting Endgame Workshop, NCX 2024 & 2025, EC-Council DFE/EHE/NDE, and Google Digital Marketing & E-commerce (7 courses). Full [Facebook Certificate Album](https://www.facebook.com/media/set/?set=a.1240868353303788&type=3).
+- [Quick Brief & Contact](https://ggsk.dev/#contact): [LINE (hddlegend)](https://line.me/ti/p/~hddlegend), [Facebook Messenger](https://m.me/hddGGSK), [Fastwork (@ng7dih)](https://fastwork.com/user/ng7dih), [YouTube (@hddGGSK)](https://www.youtube.com/@hddGGSK), [GitHub](https://github.com/Harddisk4444), and [Email](mailto:nattachaiatc@gmail.com).

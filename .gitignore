@@ -49,3 +49,6 @@ Desktop.ini
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Personal Fastwork preparation kit (local only)
+fastwork-kit/

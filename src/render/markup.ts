@@ -1,143 +1,379 @@
-/**
- * Pure HTML renderers.
- * Run at build time by the `static-content` Vite plugin (so every section ships as
- * static HTML: fast LCP, zero layout shift, fully indexable) and in the browser
- * when a panel needs new content.
- */
+import { sanitizeHTML } from '../core/security';
+import { PROFILE } from '../data/profile';
+import { SERVICES } from '../data/services';
+import { PROJECTS, type ProjectCategory } from '../data/projects';
+import { CERTS, type Certificate, type CertCategory } from '../data/certs';
+import { PROCESS_STEPS, FAQS } from '../data/faq';
+import {
+  BUDGET_OPTIONS,
+  CERT_FILTERS,
+  PROJECT_FILTERS,
+  TIMELINE_OPTIONS,
+  UI,
+  t
+} from '../data/i18n';
+import type { Lang } from '../data/types';
 
-import { sanitizeHTML as esc } from '../core/security';
-import { RING_RANKS, ringLabel } from '../data/rings';
-import type { Skill, SkillIcon } from '../data/skills';
-import type { Trial } from '../data/trials';
-import type { Certificate } from '../data/certs';
-
-// ── Icons (24×24, stroke = currentColor) ──────────────────────────────────────
-const ICON_PATHS: Record<SkillIcon, string> = {
-  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2M12 20v2"/>',
-  bow: '<path d="M6 3c6.5 1.6 13.4 8.5 15 15"/><path d="M6 3l15 15"/><path d="M3 21L16 8"/><path d="M16 8h-4.5M16 8v4.5"/>',
-  mirror: '<path d="M12 2l8 4.6v9.2L12 20.4 4 15.8V6.6z"/><path d="M8.5 9.5l5 5M11 7.5l5.5 5.5"/>',
-  barrier: '<path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-  scroll: '<path d="M7 4h11a2.5 2.5 0 0 1 0 5H9"/><path d="M7 4a2.5 2.5 0 0 0-2.5 2.5v11A2.5 2.5 0 0 0 7 20h10a2 2 0 0 0 2-2V9"/><path d="M9 13h7M9 16.5h5"/>'
-};
-
-export function icon(name: SkillIcon): string {
-  return `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[name]}</svg>`;
-}
-
-/** Encode a relative asset path (spaces, apostrophes) for use in src/href. */
-export function assetUrl(path: string): string {
-  return esc(encodeURI(path).replace(/'/g, '%27'));
-}
-
-// ── Spirit ring legend ────────────────────────────────────────────────────────
-export function renderRingLegend(): string {
-  const items = RING_RANKS
-    .map(r => `<li class="legend-item"><span class="ring-swatch tier-${r.tier}" aria-hidden="true"></span>${esc(r.label)}</li>`)
+function renderTags(items: string[], extraClass = ''): string {
+  return items
+    .map(tag => `<span class="tag ${extraClass}">${sanitizeHTML(tag)}</span>`)
     .join('');
-  return `<ul class="ring-legend" aria-label="Spirit ring ranks, weakest to strongest">${items}</ul>`;
 }
 
-// ── Skills ────────────────────────────────────────────────────────────────────
-export function renderSkillList(skills: Skill[], activeId: string): string {
-  const items = skills.map(s => `
-        <li>
-          <button type="button" class="skill-ring tier-${s.ring}" data-skill="${esc(s.id)}" aria-controls="skill-detail"${s.id === activeId ? ' aria-current="true"' : ''}>
-            <span class="skill-ring__medallion" aria-hidden="true">${icon(s.icon)}</span>
-            <span class="skill-ring__name">${esc(s.discipline)}</span>
-            <span class="skill-ring__lv">Lv ${s.level}</span>
-          </button>
-        </li>`).join('');
-  return `<ul class="skill-rings">${items}
-      </ul>`;
-}
-
-function renderSkillView(skill: Skill, active: boolean): string {
-  const pct = Math.min(100, Math.round((skill.level / 99) * 100));
-  const techniques = skill.techniques.map(t => `<li>${esc(t)}</li>`).join('');
-  const stats = skill.stats.map(s => `<li>${esc(s)}</li>`).join('');
+export function renderNav(lang: Lang): string {
   return `
-          <div class="skill-view tier-${skill.ring}" data-view="${esc(skill.id)}"${active ? '' : ' hidden'}>
-            <div class="skill-view__head">
-              <span class="skill-view__icon" aria-hidden="true">${icon(skill.icon)}</span>
-              <div>
-                <p class="eyebrow">${esc(ringLabel(skill.ring))} Spirit Ring · ${esc(skill.kind)}</p>
-                <h3 class="skill-view__title">${esc(skill.discipline)}</h3>
-                <p class="skill-view__soul">${esc(skill.name)}</p>
-              </div>
-            </div>
-            <div class="power">
-              <p class="power__row"><span>Soul Power</span><span>${skill.level} / 99</span></p>
-              <div class="power__track" aria-hidden="true"><span class="power__fill" style="width:${pct}%"></span></div>
-            </div>
-            <div class="skill-view__cols">
-              <div>
-                <p class="label">Techniques</p>
-                <ul class="rune-list rune-list--jade">${techniques}</ul>
-              </div>
-              <div>
-                <p class="label">Attributes</p>
-                <ul class="rune-list rune-list--gold">${stats}</ul>
-              </div>
-            </div>
-            <p class="skill-view__desc">${esc(skill.description)}</p>
-          </div>`;
+    <div class="topbar__inner">
+      <a class="brand" href="#top">
+        <span class="brand__mark" aria-hidden="true">GG</span>
+        <span class="brand__text">ggsk.dev <small>GGSK Studio</small></span>
+      </a>
+      <nav class="topbar__links" aria-label="${lang === 'th' ? 'เมนูหลัก' : 'Primary navigation'}">
+        <a href="#services">${t(UI.navServices, lang)}</a>
+        <a href="#projects">${t(UI.navProjects, lang)}</a>
+        <a href="#certs">${t(UI.navCerts, lang)}</a>
+        <a href="#contact">${t(UI.navContact, lang)}</a>
+      </nav>
+      <div class="topbar__actions">
+        <button type="button" class="lang-btn" id="lang-toggle" aria-label="${lang === 'th' ? 'สลับเป็นภาษาอังกฤษ' : 'Switch to Thai'}">
+          <span class="${lang === 'th' ? 'is-active' : ''}">TH</span>
+          <span aria-hidden="true">/</span>
+          <span class="${lang === 'en' ? 'is-active' : ''}">EN</span>
+        </button>
+        <a class="btn btn-primary btn-sm" href="#contact">${t(UI.navCta, lang)}</a>
+      </div>
+    </div>`;
 }
 
-/**
- * Every view is rendered and stacked in one grid cell; only the active one is visible.
- * The panel is therefore always as tall as the tallest view, so hovering never shifts layout.
- */
-export function renderSkillViews(skills: Skill[], activeId: string): string {
-  return skills.map(s => renderSkillView(s, s.id === activeId)).join('');
+export function renderHero(lang: Lang): string {
+  return `
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <div class="hero__badges">
+          <span class="badge badge--live"><span class="dot" aria-hidden="true"></span>${t(PROFILE.availability, lang)}</span>
+          <span class="badge">${t(PROFILE.education, lang)}</span>
+          <span class="badge">ISC2 CC · ${CERTS.length} Certs</span>
+        </div>
+        <p class="hero__eyebrow">${sanitizeHTML(PROFILE.brandName)} · ${t(PROFILE.name, lang)}</p>
+        <h1 class="hero__title">${t(PROFILE.heroTitle, lang)}</h1>
+        <p class="hero__role">${t(PROFILE.roleHeadline, lang)}</p>
+        <p class="hero__lede">${t(PROFILE.heroSub, lang)}</p>
+
+        <div class="hero__ctas">
+          <a class="btn btn-line" href="${PROFILE.links.lineUrl}" target="_blank" rel="noopener noreferrer">
+            <span class="btn__tag" aria-hidden="true">LINE</span>
+            <span>${t(UI.ctaLine, lang)}</span>
+          </a>
+          <a class="btn btn-messenger" href="${PROFILE.links.messengerUrl}" target="_blank" rel="noopener noreferrer">
+            <span>${t(UI.ctaMessenger, lang)}</span>
+          </a>
+          <a class="btn btn-fastwork" href="${PROFILE.links.fastworkUrl}" target="_blank" rel="noopener noreferrer">
+            <span>${t(UI.ctaFastwork, lang)}</span>
+          </a>
+          <a class="btn btn-ghost" href="#services">
+            <span>${t(UI.ctaSeeServices, lang)}</span>
+          </a>
+        </div>
+        <p class="hero__meta">${t(PROFILE.location, lang)} · LINE ID: <strong>${PROFILE.links.lineId}</strong> · Email: <a href="mailto:${PROFILE.links.email}">${PROFILE.links.email}</a></p>
+      </div>
+
+      <aside class="hero__card" aria-label="${lang === 'th' ? 'สรุปบริการพร้อมรับงาน' : 'Available service summary'}">
+        <p class="hero__card-kicker">${lang === 'th' ? '4 สายงานที่เปิดรับตอนนี้' : '4 Active Service Tracks'}</p>
+        <ul class="hero-summary-list">
+          ${SERVICES.map(s => `
+            <li>
+              <a href="#services" class="hero-summary-item" data-jump-service="${s.id}">
+                <div>
+                  <strong>${t(s.title, lang)}</strong>
+                  <span>${t(s.turnaround, lang)}</span>
+                </div>
+                <span class="hero-summary-price">${t(s.startingPrice, lang)}</span>
+              </a>
+            </li>
+          `).join('')}
+        </ul>
+        <a class="hero__card-foot" href="#contact">
+          <span>${lang === 'th' ? 'ยังไม่แน่ใจเรื่องงบหรือสโคป? คลิกส่งบรีฟประเมินฟรี' : 'Unsure on scope? Open the quick brief estimator'}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </aside>
+    </div>`;
 }
 
-// ── Trials (projects) ─────────────────────────────────────────────────────────
-export function renderTrials(trials: Trial[]): string {
-  return trials.map((t, i) => `
-        <article class="trial-card aura-card" data-tilt data-trial="${esc(t.id)}">
-          <span class="filigree" aria-hidden="true"></span>
-          <div class="trial-card__head">
-            <p class="trial-card__index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</p>
-            <h3 class="trial-card__title">${esc(t.title)}</h3>
+export function renderTrustStrip(lang: Lang): string {
+  const items = [
+    { val: t(UI.trustCertsValue, lang), sub: t(UI.trustCertsLabel, lang) },
+    { val: t(UI.trustSecurityValue, lang), sub: t(UI.trustSecurityLabel, lang) },
+    { val: t(UI.trustDegreeValue, lang), sub: t(UI.trustDegreeLabel, lang) },
+    { val: t(UI.trustProtectValue, lang), sub: t(UI.trustProtectLabel, lang) }
+  ];
+  return `
+    <div class="trust-grid">
+      ${items.map(i => `
+        <div class="trust-item">
+          <p class="trust-item__val">${i.val}</p>
+          <p class="trust-item__sub">${i.sub}</p>
+        </div>
+      `).join('')}
+    </div>`;
+}
+
+export function renderServices(lang: Lang): string {
+  return `
+    <div class="section__head">
+      <p class="section__kicker">${t(UI.servicesKicker, lang)}</p>
+      <h2 class="section__title" id="services-title">${t(UI.servicesTitle, lang)}</h2>
+      <p class="section__lede">${t(UI.servicesLede, lang)}</p>
+    </div>
+    <div class="service-grid">
+      ${SERVICES.map(svc => `
+        <article class="card service-card service-card--${svc.accent}">
+          <div class="service-card__top">
+            <span class="service-card__badge">${sanitizeHTML(svc.badge)}</span>
+            <span class="service-card__price">${t(svc.startingPrice, lang)}</span>
           </div>
-          <p class="trial-card__status" data-status="${esc(t.id)}">Active trial</p>
-          <p class="trial-card__desc">${esc(t.description)}</p>
-          <ul class="tech-tags">${t.tech.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-          <button type="button" class="btn btn-jade trial-card__claim" data-claim="${esc(t.id)}">Clear trial · +${t.rewardXP} XP</button>
-        </article>`).join('');
+          <h3 class="service-card__title">${t(svc.title, lang)}</h3>
+          <p class="service-card__meta">${t(svc.turnaround, lang)} · <span class="free-note">${t(svc.priceNote, lang)}</span></p>
+          <p class="service-card__summary">${t(svc.summary, lang)}</p>
+          <ul class="check-list">
+            ${svc.deliverables[lang].map(item => `<li>${sanitizeHTML(item)}</li>`).join('')}
+          </ul>
+          <p class="service-card__ideal">${t(svc.idealFor, lang)}</p>
+          <div class="tag-row">${renderTags(svc.stack)}</div>
+          <div class="service-card__actions">
+            <button type="button" class="btn btn-primary btn-sm" data-select-service="${svc.id}">${t(UI.servicesScopeBtn, lang)}</button>
+            <a class="btn btn-ghost btn-sm" href="${PROFILE.links.lineUrl}" target="_blank" rel="noopener noreferrer">${t(UI.servicesDirectBtn, lang)}</a>
+          </div>
+        </article>
+      `).join('')}
+    </div>`;
 }
 
-// ── Credentials (jade slips) ──────────────────────────────────────────────────
-function spineOf(cert: Certificate): string {
-  return (cert.spineLabel || cert.issuer.split(' ')[0]).substring(0, 8).toUpperCase();
-}
+export function renderProjects(lang: Lang, activeFilter: 'all' | ProjectCategory = 'all'): string {
+  const filtered = activeFilter === 'all'
+    ? PROJECTS
+    : PROJECTS.filter(p => p.categories.includes(activeFilter));
 
-export function renderCertShelf(certs: Certificate[], activeId: string): string {
-  const items = certs.map(c => {
-    const spine = spineOf(c);
-    const active = c.id === activeId;
-    return `
-          <li>
-            <button type="button" class="slip${active ? ' is-open' : ''}" data-cert="${esc(c.id)}" aria-controls="cert-detail"${active ? ' aria-current="true"' : ''} aria-label="${esc(spine)}: ${esc(c.title)} (${esc(c.date)})">
-              <span class="slip__label" aria-hidden="true">${esc(spine)}</span>
-              <span class="slip__year" aria-hidden="true">${esc(c.date)}</span>
-            </button>
-          </li>`;
-  }).join('');
-  return `<ul class="slip-shelf">${items}
-        </ul>`;
-}
-
-export function renderCertDetail(cert: Certificate): string {
-  const img = cert.image ? assetUrl(cert.image) : '';
-  const figure = img ? `
-            <a class="lectern__frame" href="${img}" target="_blank" rel="noopener noreferrer">
-              <img src="${img}" alt="Certificate: ${esc(cert.title)}" loading="lazy" decoding="async">
-              <span class="lectern__zoom">Open full-resolution scan<span class="visually-hidden"> (opens in a new tab)</span></span>
-            </a>` : '';
   return `
-            <p class="lectern__meta"><span class="badge">${esc(cert.issuer)}</span><span class="badge badge--gold">${esc(cert.date)}</span></p>
-            <h3 class="lectern__title">${esc(cert.title)}</h3>${figure}
-            <p class="lectern__desc">${esc(cert.description)}</p>
-            <a class="btn btn-gold lectern__verify" href="${esc(cert.verifyUrl)}" target="_blank" rel="noopener noreferrer">Verify credential<span class="visually-hidden"> (opens in a new tab)</span></a>`;
+    <div class="section__head">
+      <p class="section__kicker">${t(UI.projectsKicker, lang)}</p>
+      <h2 class="section__title" id="projects-title">${t(UI.projectsTitle, lang)}</h2>
+      <p class="section__lede">${t(UI.projectsLede, lang)}</p>
+    </div>
+    <div class="filter-bar" role="group" aria-label="${lang === 'th' ? 'กรองตามหมวดผลงาน' : 'Filter case studies'}">
+      ${PROJECT_FILTERS.map(f => `
+        <button type="button" class="filter-pill ${f.id === activeFilter ? 'is-active' : ''}" data-project-filter="${f.id}" aria-pressed="${f.id === activeFilter}">
+          ${t(f.label, lang)}
+        </button>
+      `).join('')}
+    </div>
+    <div class="project-grid">
+      ${filtered.map(proj => `
+        <article class="card project-card">
+          <div class="project-card__media">
+            <img src="${proj.image}" alt="${sanitizeHTML(t(proj.alt, lang))}" width="${proj.width}" height="${proj.height}" loading="lazy" decoding="async">
+            <span class="project-card__year">${sanitizeHTML(proj.year)}</span>
+          </div>
+          <div class="project-card__body">
+            <p class="project-card__badge">${t(proj.badge, lang)}</p>
+            <h3 class="project-card__title">${t(proj.title, lang)}</h3>
+            <dl class="case-dl">
+              <div><dt>${t(UI.labelProblem, lang)}</dt><dd>${t(proj.problem, lang)}</dd></div>
+              <div><dt>${t(UI.labelSolution, lang)}</dt><dd>${t(proj.solution, lang)}</dd></div>
+              <div><dt>${t(UI.labelOutcome, lang)}</dt><dd>${t(proj.outcome, lang)}</dd></div>
+            </dl>
+            <div class="tag-row">${renderTags(proj.stack)}</div>
+            <div class="project-card__links">
+              ${proj.links.map(lk => {
+                const isExternal = lk.url.startsWith('http');
+                return `<a class="btn btn-ghost btn-sm" href="${lk.url}" ${isExternal ? 'target="_blank" rel="noopener noreferrer"' : ''}>${t(lk.label, lang)}</a>`;
+              }).join('')}
+            </div>
+          </div>
+        </article>
+      `).join('')}
+    </div>`;
+}
+
+export function renderProcessAndFaq(lang: Lang): string {
+  return `
+    <div class="section__head">
+      <p class="section__kicker">${t(UI.processKicker, lang)}</p>
+      <h2 class="section__title" id="process-title">${t(UI.processTitle, lang)}</h2>
+    </div>
+    <div class="process-grid">
+      ${PROCESS_STEPS.map(s => `
+        <div class="card process-card">
+          <span class="process-card__num">${s.step}</span>
+          <h3 class="process-card__title">${t(s.title, lang)}</h3>
+          <p class="process-card__detail">${t(s.detail, lang)}</p>
+        </div>
+      `).join('')}
+    </div>
+    <div class="faq-list">
+      ${FAQS.map((item, idx) => `
+        <details class="faq-item" ${idx === 0 ? 'open' : ''}>
+          <summary>${t(item.q, lang)}</summary>
+          <p>${t(item.a, lang)}</p>
+        </details>
+      `).join('')}
+    </div>`;
+}
+
+export function renderCertDetail(cert: Certificate, lang: Lang): string {
+  return `
+    <div class="cert-preview__head">
+      <div>
+        <p class="cert-preview__meta">${sanitizeHTML(cert.issuer)} · ${sanitizeHTML(cert.date)}</p>
+        <h3 class="cert-preview__title">${sanitizeHTML(cert.title)}</h3>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="${cert.verifyUrl}" target="_blank" rel="noopener noreferrer">${t(UI.certsVerifyBtn, lang)}</a>
+    </div>
+    <p class="cert-preview__desc">${t(cert.description, lang)}</p>
+    <div class="cert-preview__img-wrap">
+      <img src="${cert.image}" alt="${sanitizeHTML(cert.title)}" width="${cert.width}" height="${cert.height}" loading="lazy" decoding="async">
+    </div>`;
+}
+
+export function renderCertsSection(
+  lang: Lang,
+  activeCat: 'all' | CertCategory = 'all',
+  selectedId: string = CERTS[0].id
+): string {
+  const list = activeCat === 'all' ? CERTS : CERTS.filter(c => c.category === activeCat);
+  const current = list.find(c => c.id === selectedId) ?? list[0] ?? CERTS[0];
+
+  return `
+    <div class="section__head">
+      <p class="section__kicker">${t(UI.certsKicker, lang)}</p>
+      <h2 class="section__title" id="certs-title">${t(UI.certsTitle, lang)}</h2>
+      <p class="section__lede">${t(UI.certsLede, lang)}</p>
+    </div>
+    <div class="certs-toolbar">
+      <div class="filter-bar" role="group" aria-label="${lang === 'th' ? 'กรองใบรับรอง' : 'Filter certificates'}">
+        ${CERT_FILTERS.map(f => `
+          <button type="button" class="filter-pill ${f.id === activeCat ? 'is-active' : ''}" data-cert-filter="${f.id}" aria-pressed="${f.id === activeCat}">
+            ${t(f.label, lang)}
+          </button>
+        `).join('')}
+      </div>
+      <a class="btn btn-ghost btn-sm" href="${PROFILE.links.certAlbumUrl}" target="_blank" rel="noopener noreferrer">${t(UI.certsAlbumBtn, lang)}</a>
+    </div>
+    <div class="certs-layout">
+      <div class="cert-list" role="group" aria-label="${lang === 'th' ? 'รายชื่อใบรับรอง' : 'Certificate list'}">
+        ${list.map(c => {
+          const active = c.id === current.id;
+          return `
+            <button type="button" class="cert-row ${active ? 'is-active' : ''}" data-cert-id="${c.id}" aria-pressed="${active}">
+              <span class="cert-row__title">${sanitizeHTML(c.title)}</span>
+              <span class="cert-row__sub">${sanitizeHTML(c.issuer)} · ${sanitizeHTML(c.date)}</span>
+            </button>`;
+        }).join('')}
+      </div>
+      <div class="card cert-preview" id="cert-preview">${renderCertDetail(current, lang)}</div>
+    </div>`;
+}
+
+export function renderContactSection(lang: Lang): string {
+  const defaultService = t(SERVICES[0].title, lang);
+  const defaultBudget = t(BUDGET_OPTIONS[0].label, lang);
+  const defaultTimeline = t(TIMELINE_OPTIONS[0].label, lang);
+  const defaultBrief = lang === 'th'
+    ? `สวัสดีครับ สนใจจ้างงานด้าน: ${defaultService}\nงบประมาณ: ${defaultBudget}\nกำหนดส่ง: ${defaultTimeline}`
+    : `Hi Disk, I'd like to discuss: ${defaultService}\nBudget: ${defaultBudget}\nTimeline: ${defaultTimeline}`;
+
+  return `
+    <div class="section__head">
+      <p class="section__kicker">${t(UI.contactKicker, lang)}</p>
+      <h2 class="section__title" id="contact-title">${t(UI.contactTitle, lang)}</h2>
+      <p class="section__lede">${t(UI.contactLede, lang)}</p>
+    </div>
+    <div class="contact-layout">
+      <form class="card brief-card" id="brief-form">
+        <div class="field">
+          <label for="brief-service">${t(UI.briefServiceLabel, lang)}</label>
+          <select id="brief-service" name="service">
+            ${SERVICES.map(s => `<option value="${s.id}">${t(s.title, lang)} (${t(s.startingPrice, lang)})</option>`).join('')}
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="brief-budget">${t(UI.briefBudgetLabel, lang)}</label>
+            <select id="brief-budget" name="budget">
+              ${BUDGET_OPTIONS.map(b => `<option value="${b.value}">${t(b.label, lang)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="field">
+            <label for="brief-timeline">${t(UI.briefTimelineLabel, lang)}</label>
+            <select id="brief-timeline" name="timeline">
+              ${TIMELINE_OPTIONS.map(tm => `<option value="${tm.value}">${t(tm.label, lang)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="brief-details">${t(UI.briefDetailLabel, lang)}</label>
+          <textarea id="brief-details" name="details" rows="3" placeholder="${sanitizeHTML(t(UI.briefDetailPlaceholder, lang))}"></textarea>
+        </div>
+        <div class="field">
+          <label for="brief-preview">${t(UI.briefPreviewLabel, lang)}</label>
+          <textarea id="brief-preview" class="brief-preview" rows="4" readonly>${sanitizeHTML(defaultBrief)}</textarea>
+        </div>
+        <div class="brief-actions">
+          <button type="button" class="btn btn-line" id="brief-send-line">${t(UI.briefLineBtn, lang)}</button>
+          <button type="button" class="btn btn-messenger" id="brief-send-messenger">${t(UI.briefMessengerBtn, lang)}</button>
+          <button type="button" class="btn btn-ghost" id="brief-copy">${t(UI.briefCopyBtn, lang)}</button>
+          <a class="btn btn-ghost" id="brief-send-email" href="mailto:${PROFILE.links.email}?subject=${encodeURIComponent('สอบถามงานกับ GGSK Studio')}&body=${encodeURIComponent(defaultBrief)}">${t(UI.briefEmailBtn, lang)}</a>
+        </div>
+      </form>
+
+      <aside class="card channels-card">
+        <h3 class="channels-card__title">${t(UI.channelTitle, lang)}</h3>
+        <p class="channels-card__sub">${t(UI.channelSub, lang)}</p>
+        <div class="channel-list">
+          <a class="channel-item channel-item--line" href="${PROFILE.links.lineUrl}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <strong>LINE · ID: ${PROFILE.links.lineId}</strong>
+              <span>${lang === 'th' ? 'ส่งบรีฟหรือรูปตัวอย่างสะดวกที่สุด' : 'Fastest way to send files & scope'}</span>
+            </div>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="channel-item channel-item--messenger" href="${PROFILE.links.messengerUrl}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <strong>Facebook Messenger · hddGGSK</strong>
+              <span>${lang === 'th' ? 'ทักแชทเพจ GGSK ได้ตลอดเวลา' : 'Direct chat via Facebook Page'}</span>
+            </div>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="channel-item channel-item--fastwork" href="${PROFILE.links.fastworkUrl}" target="_blank" rel="noopener noreferrer">
+            <div>
+              <strong>Fastwork · @ng7dih</strong>
+              <span>${lang === 'th' ? 'สั่งจ้างผ่านระบบตัวกลาง Fastwork คุ้มครองผู้ว่าจ้าง' : 'Escrow-protected checkout via Fastwork'}</span>
+            </div>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="channel-item" href="mailto:${PROFILE.links.email}">
+            <div>
+              <strong>Email · ${PROFILE.links.email}</strong>
+              <span>${lang === 'th' ? 'สำหรับส่งเอกสาร TOR หรือใบเสนอราคา' : 'For formal specs or company inquiries'}</span>
+            </div>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="social-mini">
+          <a href="${PROFILE.links.facebookUrl}" target="_blank" rel="noopener noreferrer">Facebook</a>
+          <a href="${PROFILE.links.tiktokUrl}" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="${PROFILE.links.youtubeUrl}" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="${PROFILE.links.githubUrl}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </aside>
+    </div>`;
+}
+
+export function renderStickyBar(lang: Lang): string {
+  return `
+    <div class="sticky-cta__inner">
+      <span class="sticky-cta__label">${t(UI.stickyLabel, lang)}</span>
+      <a class="btn btn-line btn-xs" href="${PROFILE.links.lineUrl}" target="_blank" rel="noopener noreferrer">LINE</a>
+      <a class="btn btn-messenger btn-xs" href="${PROFILE.links.messengerUrl}" target="_blank" rel="noopener noreferrer">Messenger</a>
+      <a class="btn btn-fastwork btn-xs" href="${PROFILE.links.fastworkUrl}" target="_blank" rel="noopener noreferrer">Fastwork</a>
+    </div>`;
 }
