@@ -52,19 +52,19 @@ export const TRACKS: BuyerTrack[] = [
     tiers: [
       {
         name: { th: 'Landing Page 1 หน้าจบ', en: 'Single-Page Landing' },
-        price: { th: 'เริ่มต้น ฿3,500', en: 'From ฿3,500' },
+        price: { th: 'เริ่มต้น ฿2,500', en: 'From ฿2,500' },
         days: { th: '3–5 วัน', en: '3–5 days' },
         detail: { th: 'หน้าเดียวครบทุกส่วน + ปุ่มทัก LINE / Messenger / Fastwork + รองรับมือถือ', en: 'One focused page + mobile layout + direct LINE/FB/Fastwork chat buttons' }
       },
       {
         name: { th: 'เว็บธุรกิจ / พอร์ต 2 ภาษา', en: 'Bilingual Business / Portfolio' },
-        price: { th: 'เริ่มต้น ฿7,900', en: 'From ฿7,900' },
+        price: { th: 'เริ่มต้น ฿6,900', en: 'From ฿6,900' },
         days: { th: '5–10 วัน', en: '5–10 days' },
         detail: { th: 'หลายหน้าหรือหลายหมวด + ปุ่มสลับ TH/EN + ตั้งค่า SEO และ Domain/HTTPS', en: 'Multi-section layout + TH/EN switch + SEO metadata and domain/HTTPS setup' }
       },
       {
         name: { th: 'Web App / Dashboard', en: 'Web App / Dashboard' },
-        price: { th: 'เริ่มต้น ฿15,000+', en: 'From ฿15,000+' },
+        price: { th: 'เริ่มต้น ฿14,900+', en: 'From ฿14,900+' },
         days: { th: '10–14 วัน', en: '10–14 days' },
         detail: { th: 'ระบบหลังบ้าน ฟอร์มจัดการข้อมูล เชื่อมฐานข้อมูลหรือ Login ตามสโคป', en: 'Admin flows, database integration, role checks, scoped to your needs' }
       }
@@ -78,7 +78,7 @@ export const TRACKS: BuyerTrack[] = [
       en: ['Need a 1-page service site with LINE contact', 'Redesign my current site for speed and mobile']
     },
     placeholder: {
-      th: 'เช่น อยากทำหน้าเว็บแนะนำบริการ 1 หน้า มีฟอร์มติดต่อ งบประมาณ 4,000 บาท...',
+      th: 'เช่น อยากทำหน้าเว็บแนะนำบริการ 1 หน้า มีฟอร์มติดต่อ งบประมาณ 3,000 บาท...',
       en: 'Example: Looking for a clean 1-page site with a LINE quote button around ฿4,000...'
     },
     proof: {
@@ -115,20 +115,20 @@ export const TRACKS: BuyerTrack[] = [
     tiers: [
       {
         name: { th: 'Prompt & สคริปต์ลดงาน 1 ขั้นตอน', en: 'Single-Task Script / Prompt' },
-        price: { th: 'เริ่มต้น ฿2,500', en: 'From ฿2,500' },
+        price: { th: 'เริ่มต้น ฿1,900', en: 'From ฿1,900' },
         days: { th: '2–3 วัน', en: '2–3 days' },
         detail: { th: 'สคริปต์หรือ Prompt เฉพาะงาน เช่น สรุปข้อความ คัดกรองไฟล์ หรือจัดตาราง', en: 'Focused script or prompt flow to clean, summarize, or transform files' }
       },
       {
         name: { th: 'Chatbot / เชื่อม LINE & Sheets', en: 'Chatbot / LINE & Sheets' },
-        price: { th: 'เริ่มต้น ฿5,500', en: 'From ฿5,500' },
+        price: { th: 'เริ่มต้น ฿4,900', en: 'From ฿4,900' },
         days: { th: '4–6 วัน', en: '4–6 days' },
         detail: { th: 'บอทตอบคำถามจากฐานข้อมูลร้าน + เชื่อม LINE / Webhook / Google Sheets', en: 'Document-backed Q&A bot wired to LINE Messaging API, Webhooks, or Sheets' }
       },
       {
         name: { th: 'Pipeline ออกรายงานอัตโนมัติ', en: 'Auto-Reporting Pipeline' },
-        price: { th: 'เริ่มต้น ฿12,000+', en: 'From ฿12,000+' },
-        days: { th: '7 วันขึ้นไป', en: '7+ days' },
+        price: { th: 'เริ่มต้น ฿11,900+', en: 'From ฿11,900+' },
+        days: { th: '7–10 วัน', en: '7–10 days' },
         detail: { th: 'ดึงข้อมูลจากหลายแหล่ง ตรวจสอบความถูกต้อง แล้วจัดหน้าเป็น DOCX / PDF ส่งอัตโนมัติ', en: 'Multi-source ingestion, link/data verification, and automated DOCX/PDF output' }
       }
     ],
@@ -183,19 +183,19 @@ export const TRACKS: BuyerTrack[] = [
     tiers: [
       {
         name: { th: 'ปกคลิป YouTube / แบนเนอร์ / 3D GFX', en: 'Thumbnail / Banner / 3D GFX' },
-        price: { th: 'เริ่มต้น ฿800', en: 'From ฿800' },
+        price: { th: 'เริ่มต้น ฿450', en: 'From ฿450' },
         days: { th: '1–2 วัน', en: '1–2 days' },
         detail: { th: 'ภาพโปรโมท 1 ชิ้น จัดวางตัวหนังสืออ่านง่ายบนมือถือ + ไฟล์ต้นฉบับ', en: 'One high-contrast thumbnail, banner, or Blender render tuned for mobile feeds' }
       },
       {
         name: { th: 'ตัดต่อคลิปสั้น Reels / TikTok / Shorts', en: 'Short-Form Edit (≤ 60s)' },
-        price: { th: 'เริ่มต้น ฿1,200', en: 'From ฿1,200' },
+        price: { th: 'เริ่มต้น ฿750', en: 'From ฿750' },
         days: { th: '2 วัน', en: '2 days' },
         detail: { th: 'ตัดช่วงเงียบ เร่งจังหวะเปิด 3 วิแรก ใส่ซับไทย/อังกฤษ + SFX พอดีหู', en: 'Silence removal, strong 3-second hook, clean subtitles, and balanced SFX' }
       },
       {
         name: { th: 'แพ็ก 5 คลิปสั้น + ปก (หรือคลิปยาว 3–8 นาที)', en: '5 Shorts Pack or 3–8m Long Video' },
-        price: { th: 'เริ่มต้น ฿4,900', en: 'From ฿4,900' },
+        price: { th: 'เริ่มต้น ฿3,400', en: 'From ฿3,400' },
         days: { th: '3–5 วัน', en: '3–5 days' },
         detail: { th: 'เหมาะกับช่องที่ลงสม่ำเสมอ คุมโทนเดียวกันทั้งชุด แก้ได้ 3 รอบ', en: 'Consistent visual tone across a weekly batch or longer YouTube episode' }
       }
@@ -245,19 +245,19 @@ export const TRACKS: BuyerTrack[] = [
     tiers: [
       {
         name: { th: 'แก้บั๊ก / ระบบย่อย 1 จุด', en: 'Bug Fix or 1 Small System' },
-        price: { th: 'เริ่มต้น ฿1,500', en: 'From ฿1,500' },
+        price: { th: 'เริ่มต้น ฿600', en: 'From ฿600' },
         days: { th: '2–3 วัน', en: '2–3 days' },
         detail: { th: 'เช่น ประตูวาร์ป Gamepass ปุ่มเมนู UI 1 หน้า หรือไล่แก้บั๊กสคริปต์เดิม', en: 'Single UI screen, Gamepass hook, teleporter, or debugging an existing script' }
       },
       {
         name: { th: 'ระบบหลัก 1 ชุด', en: 'Core Gameplay System' },
-        price: { th: 'เริ่มต้น ฿4,500', en: 'From ฿4,500' },
+        price: { th: 'เริ่มต้น ฿2,900', en: 'From ฿2,900' },
         days: { th: '4–7 วัน', en: '4–7 days' },
         detail: { th: 'เช่น ระบบ Combat, Quest, Shop + DataStore พร้อมเช็กสิทธิ์ฝั่ง Server', en: 'Complete Combat, Quest, or Shop + DataStore with server-side validation' }
       },
       {
         name: { th: 'ชุดระบบเกมครบ Loop + UI/VFX', en: 'Full Core Loop + UI & VFX' },
-        price: { th: 'เริ่มต้น ฿12,000+', en: 'From ฿12,000+' },
+        price: { th: 'เริ่มต้น ฿9,900+', en: 'From ฿9,900+' },
         days: { th: '7–14 วัน', en: '7–14 days' },
         detail: { th: 'วางสถาปัตยกรรมทั้งระบบ แบ่งส่งทีละโมดูลให้ลองเล่นจริงระหว่างทำ', en: 'Modular Rojo/Studio architecture delivered in testable playable milestones' }
       }
