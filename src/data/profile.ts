@@ -1,35 +1,30 @@
 import type { LocalizedText } from './types';
 
 export const PROFILE = {
-  brandName: 'GGSK Studio',
-  domain: 'ggsk.dev',
+  brandName: 'ggsk.dev',
   name: {
-    th: 'ณัฏฐชัย อัจฉริยากุล (ดิส)',
-    en: 'Nattachai Atchariyakul (Disk)'
+    th: 'ณัฏฐชัย อัจฉริยากุล (ฮาร์ดดิสก์)',
+    en: 'Nattachai Atchariyakul (Harddisk)'
   } satisfies LocalizedText,
-  roleHeadline: {
-    th: 'รับทำเว็บไซต์, ระบบ AI, ตัดต่อวิดีโอ และพัฒนา Roblox',
-    en: 'Web Apps, AI Automation, Short-Form Video & Roblox Development'
+  heroKicker: {
+    th: 'สวัสดีครับ ชื่อ ฮาร์ดดิสก์',
+    en: "Hi, I'm Harddisk"
   } satisfies LocalizedText,
   heroTitle: {
-    th: 'เปลี่ยนไอเดียให้เป็นงานจริง โหลดไว ปลอดภัย และพร้อมใช้',
-    en: 'Turning ideas into fast, secure, production-ready work.'
+    th: 'รับทำเว็บ ระบบ AI ตัดต่อคลิป และเกม Roblox แบบคุยกันตรงๆ',
+    en: 'Websites, AI workflows, short videos, and Roblox systems — built directly with you.'
   } satisfies LocalizedText,
   heroSub: {
-    th: 'จบวิศวกรรมคอมพิวเตอร์ (เกรด 3.31) และมีพื้นฐานด้าน Cyber Security (ISC2 CC) รับงานอิสระแบบคุยตรง เข้าใจง่าย ส่งงานเป็นขั้นตอน ทักประเมินราคาฟรีได้ทั้ง LINE, Facebook และ Fastwork',
-    en: 'B.Eng. Computer Engineering (GPA 3.31) with an ISC2 CC cybersecurity background. Clear communication, milestone updates, and free scope estimates via LINE, Facebook, and Fastwork.'
+    th: 'ทำงานเองทุกขั้นตอน ไม่มีคนกลาง ยังไม่ต้องมีบรีฟเป๊ะก็ได้ครับ แค่เล่าคร่าวๆ ว่าอยากได้อะไร เดี๋ยวช่วยวางแผนและตีราคาให้ฟรีก่อนเริ่ม',
+    en: 'I handle every step directly with zero middlemen. You do not need a polished spec yet — tell me roughly what you need and I will scope and quote it for free.'
   } satisfies LocalizedText,
-  availability: {
-    th: 'พร้อมรับงานเสริม · ตอบแชทไว',
-    en: 'Available for Freelance · Fast Reply'
+  photoCaption: {
+    th: 'ณัฏฐชัย อัจฉริยากุล (ฮาร์ดดิสก์) · พิษณุโลก',
+    en: 'Nattachai Atchariyakul (Harddisk) · Thailand'
   } satisfies LocalizedText,
-  location: {
-    th: 'พิษณุโลก · รับงานออนไลน์ทั่วไทยและต่างประเทศ',
-    en: 'Thailand · Remote Worldwide'
-  } satisfies LocalizedText,
-  education: {
-    th: 'วศ.บ. วิศวกรรมคอมพิวเตอร์ (GPA 3.31)',
-    en: 'B.Eng. Computer Engineering (GPA 3.31)'
+  photoSub: {
+    th: 'จบ วศ.บ. วิศวกรรมคอมพิวเตอร์ · ISC2 CC · 33 ใบรับรอง',
+    en: 'B.Eng. Computer Engineering · ISC2 CC · 33 Certificates'
   } satisfies LocalizedText,
   links: {
     lineId: 'hddlegend',

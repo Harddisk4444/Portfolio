@@ -3,33 +3,26 @@ import { CERTS } from './src/data/certs';
 import {
   renderCertsSection,
   renderContactSection,
+  renderFaqSection,
   renderHero,
   renderNav,
-  renderProcessAndFaq,
-  renderProjects,
-  renderServices,
-  renderStickyBar,
-  renderTrustStrip
+  renderTracksSection,
+  renderWorkSection
 } from './src/render/markup';
 
 const CSP =
   "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'";
 
-/**
- * Renders every content section into index.html at build (and dev) time so the
- * initial HTML is complete in Thai before any JavaScript runs (instant LCP, zero CLS).
- */
 function staticContent(): Plugin {
+  const defaultFeatured = CERTS.find(c => c.featured)?.id ?? CERTS[0].id;
   const slots: Record<string, () => string> = {
     '<!--@nav-->': () => renderNav('th'),
     '<!--@hero-->': () => renderHero('th'),
-    '<!--@trust-->': () => renderTrustStrip('th'),
-    '<!--@services-->': () => renderServices('th'),
-    '<!--@projects-->': () => renderProjects('th', 'all'),
-    '<!--@process-->': () => renderProcessAndFaq('th'),
-    '<!--@certs-->': () => renderCertsSection('th', 'all', CERTS[0].id),
-    '<!--@contact-->': () => renderContactSection('th'),
-    '<!--@sticky-cta-->': () => renderStickyBar('th')
+    '<!--@tracks-->': () => renderTracksSection('th', 'web'),
+    '<!--@work-->': () => renderWorkSection('th'),
+    '<!--@certs-->': () => renderCertsSection('th', false, 'all', defaultFeatured),
+    '<!--@faq-->': () => renderFaqSection('th'),
+    '<!--@contact-->': () => renderContactSection('th', 'web')
   };
 
   return {
@@ -49,10 +42,30 @@ function staticContent(): Plugin {
   };
 }
 
+function preloadThaiFont(): Plugin {
+  return {
+    name: 'ggsk-preload-font',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_html, ctx) {
+        const files = Object.keys(ctx.bundle ?? {}).filter(f =>
+          /ibm-plex-sans-thai-thai-(400|700).*\.woff2$/.test(f)
+        );
+        return files.map(font => ({
+          tag: 'link',
+          attrs: { rel: 'preload', href: `./${font}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+          injectTo: 'head' as const
+        }));
+      }
+    }
+  };
+}
+
 export default defineConfig({
   base: './',
   appType: 'mpa',
-  plugins: [staticContent()],
+  plugins: [staticContent(), preloadThaiFont()],
   esbuild: {
     drop: ['console', 'debugger']
   },
@@ -71,6 +84,9 @@ export default defineConfig({
           }
           if (/\.css$/.test(name ?? '')) {
             return 'assets/css/[name]-[hash][extname]';
+          }
+          if (/\.(woff2?|eot|ttf|otf)$/.test(name ?? '')) {
+            return 'assets/fonts/[name]-[hash][extname]';
           }
           return 'assets/[name]-[hash][extname]';
         }

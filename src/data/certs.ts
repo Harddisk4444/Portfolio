@@ -5,6 +5,7 @@ export type CertCategory = 'cyber' | 'ai' | 'marketing' | 'events';
 export interface Certificate {
   id: string;
   category: CertCategory;
+  featured?: boolean;
   title: string;
   issuer: string;
   date: string;
@@ -22,6 +23,7 @@ export const CERTS: Certificate[] = [
   {
     id: 'cert_33',
     category: 'cyber',
+    featured: true,
     title: 'Foundations of Cyber Threat Intelligence (0.75 CPE)',
     issuer: 'AttackIQ Academy',
     date: 'Oct 2026',
@@ -37,6 +39,7 @@ export const CERTS: Certificate[] = [
   {
     id: 'cert_32',
     category: 'ai',
+    featured: true,
     title: 'ปัญญาประดิษฐ์เพื่อนคู่คิด Tool Kit เพื่อความสุขสำเร็จ',
     issuer: 'BDE × TH AiPASS × Google for Education',
     date: 'Aug 2026',
@@ -52,6 +55,7 @@ export const CERTS: Certificate[] = [
   {
     id: 'cert_31',
     category: 'cyber',
+    featured: true,
     title: 'การเตรียมความพร้อมระบบสารสนเทศเพื่อเข้าสู่ยุคควอนตัม ครั้งที่ 1',
     issuer: 'NCSA Thailand (สกมช.)',
     date: 'May 2026',
@@ -67,6 +71,7 @@ export const CERTS: Certificate[] = [
   {
     id: 'cert_30',
     category: 'events',
+    featured: true,
     title: 'NCSA AI CTF 2026 Thailand Tournament',
     issuer: 'NCSA Thailand / THNCA',
     date: 'Mar 2026',
@@ -157,6 +162,7 @@ export const CERTS: Certificate[] = [
   {
     id: 'cert_8',
     category: 'cyber',
+    featured: true,
     title: 'ISC2 Certified in Cybersecurity (CC)',
     issuer: 'ISC2',
     date: 'Dec 2024',
@@ -412,6 +418,7 @@ export const CERTS: Certificate[] = [
   {
     id: 'cert_14',
     category: 'marketing',
+    featured: true,
     title: 'Foundations of Digital Marketing and E-commerce (1/7)',
     issuer: 'Google (Coursera)',
     date: '2023',

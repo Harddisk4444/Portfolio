@@ -5,8 +5,9 @@ import type { Lang } from '../data/types';
 export class CertsController {
   private container: HTMLElement;
   private lang: Lang;
+  private expanded = false;
   private activeCat: 'all' | CertCategory = 'all';
-  private selectedId: string = CERTS[0].id;
+  private selectedId: string = CERTS.find(c => c.featured)?.id ?? CERTS[0].id;
 
   constructor(container: HTMLElement, lang: Lang) {
     this.container = container;
@@ -20,12 +21,19 @@ export class CertsController {
   }
 
   private render() {
-    this.container.innerHTML = renderCertsSection(this.lang, this.activeCat, this.selectedId);
+    this.container.innerHTML = renderCertsSection(this.lang, this.expanded, this.activeCat, this.selectedId);
   }
 
   private bind() {
     this.container.addEventListener('click', e => {
       const target = e.target instanceof Element ? e.target : null;
+
+      if (target?.closest('#certs-toggle-all')) {
+        this.expanded = !this.expanded;
+        this.render();
+        return;
+      }
+
       const filterBtn = target?.closest<HTMLButtonElement>('[data-cert-filter]');
       if (filterBtn?.dataset.certFilter) {
         const nextCat = filterBtn.dataset.certFilter as 'all' | CertCategory;
@@ -40,9 +48,9 @@ export class CertsController {
         return;
       }
 
-      const certBtn = target?.closest<HTMLButtonElement>('[data-cert-id]');
-      if (certBtn?.dataset.certId && certBtn.dataset.certId !== this.selectedId) {
-        this.selectedId = certBtn.dataset.certId;
+      const certBtn = target?.closest<HTMLButtonElement>('[data-cert-select]');
+      if (certBtn?.dataset.certSelect && certBtn.dataset.certSelect !== this.selectedId) {
+        this.selectedId = certBtn.dataset.certSelect;
         this.render();
       }
     });

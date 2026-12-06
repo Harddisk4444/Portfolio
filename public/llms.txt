@@ -1,10 +1,21 @@
-# Nattachai Atchariyakul (GGSK Studio) — ggsk.dev
+# Nattachai Atchariyakul (Harddisk) — ggsk.dev
 
-> Freelance portfolio of Nattachai Atchariyakul (B.Eng. Computer Engineering, ISC2 CC certified). Available for web application development, AI workflow automation & chatbots, short-form video editing & 3D graphics, and Roblox Studio Luau/UI/VFX development.
+> Freelance portfolio of Nattachai Atchariyakul (Computer Engineering graduate, Pibulsongkram Rajabhat University; ISC2 CC certified). Available directly for website/web app builds, AI workflow automation, short-form video editing & 3D graphics, and Roblox Studio Luau/UI development.
 
-## Services & Sections
+## Services & Starting Rates
 
-- [Services](https://ggsk.dev/#services): Web Application, Landing Page & Dashboard (from ฿3,500 · 3–14 days); AI Agent, Chatbot & Workflow Automation (from ฿2,500 · 2–7 days); Short-Form Video Editing & 3D GFX (from ฿800 · 1–3 days); Roblox Studio Luau, UI & VFX (from ฿1,500 · 2–10 days).
-- [Case Studies](https://ggsk.dev/#projects): [Soul Hunt](https://soulhunt.ggsk.dev/) on [Roblox](https://www.roblox.com/games/74464811278655), CyberChoice & PSRU CTF Platform (Dockerized CTFd + live Projector UI), AI Automation & Automated DOCX/PDF Reporting Pipeline, [TikTok Short-Form & Blender 3D GFX](https://www.tiktok.com/@hddggsk), and ggsk.dev Lighthouse 100 Static Web Architecture.
-- [Certificates (33)](https://ggsk.dev/#certs): AttackIQ Foundations of Cyber Threat Intelligence (Oct 2026), BDE × TH AiPASS × Google for Education AI Toolkit (Aug 2026), NCSA Quantum-Era Readiness (May 2026), NCSA AI CTF 2026, ISC2 Certified in Cybersecurity (CC), NCSA CCEP, Threat Hunting Endgame Workshop, NCX 2024 & 2025, EC-Council DFE/EHE/NDE, and Google Digital Marketing & E-commerce (7 courses). Full [Facebook Certificate Album](https://www.facebook.com/media/set/?set=a.1240868353303788&type=3).
-- [Quick Brief & Contact](https://ggsk.dev/#contact): [LINE (hddlegend)](https://line.me/ti/p/~hddlegend), [Facebook Messenger](https://m.me/hddGGSK), [Fastwork (@ng7dih)](https://fastwork.com/user/ng7dih), [YouTube (@hddGGSK)](https://www.youtube.com/@hddGGSK), [GitHub](https://github.com/Harddisk4444), and [Email](mailto:nattachaiatc@gmail.com).
+- [Services & Rates](https://ggsk.dev/#tracks): Single-page landing site (from ฿3,500 · 3–5 days), bilingual business/portfolio site (from ฿7,900 · 5–10 days), web app/dashboard (from ฿15,000+ · 10–14 days); AI script/prompt flow (from ฿2,500 · 2–3 days), chatbot with LINE/Sheets (from ฿5,500 · 4–6 days), automated DOCX/PDF pipeline (from ฿12,000+); YouTube cover/3D GFX (from ฿800), Reels/TikTok short cut (from ฿1,200); Roblox Luau/UI systems (from ฿1,500–฿12,000+).
+
+## Real Evidence & Work
+
+- [Soul Hunt & Official Website](https://soulhunt.ggsk.dev/): Live Roblox Action RPG on [Roblox](https://www.roblox.com/games/74464811278655) plus its fast bilingual landing and guide site.
+- [Short-Form Video & 3D GFX](https://www.tiktok.com/@hddggsk): Published short-form video edits and Blender 3D artwork on [TikTok](https://www.tiktok.com/@hddggsk) and [YouTube](https://www.youtube.com/@hddGGSK).
+- [PSRU Cyber Hackathon & CyberChoice CTF](https://github.com/Harddisk4444): University 1st Runner-Up certificate and Dockerized CTFd Projector UI platform.
+- [33 Verified Certificates](https://ggsk.dev/#certs): Highlighted ISC2 CC, AttackIQ Foundations of CTI (Oct 2026), BDE × TH AiPASS × Google for Education AI Toolkit (Aug 2026), NCSA Quantum Readiness (May 2026), NCSA AI CTF 2026, Google Digital Marketing & E-commerce, plus the [Facebook Certificates Album](https://www.facebook.com/media/set/?set=a.1240868353303788&type=3).
+
+## Contact
+
+- [LINE (hddlegend)](https://line.me/ti/p/~hddlegend)
+- [Facebook Messenger](https://m.me/hddGGSK)
+- [Fastwork (@ng7dih)](https://fastwork.com/user/ng7dih)
+- [Email](mailto:nattachaiatc@gmail.com)
