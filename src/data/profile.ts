@@ -19,8 +19,8 @@ export const PROFILE = {
     en: 'I handle every step directly with zero middlemen. You do not need a polished spec yet — tell me roughly what you need and I will scope and quote it for free.'
   } satisfies LocalizedText,
   photoCaption: {
-    th: 'ณัฏฐชัย อัจฉริยากุล (ฮาร์ดดิสก์) · พิษณุโลก',
-    en: 'Nattachai Atchariyakul (Harddisk) · Thailand'
+    th: 'ณัฏฐชัย อัจฉริยากุล (ฮาร์ดดิสก์)',
+    en: 'Nattachai Atchariyakul (Harddisk)'
   } satisfies LocalizedText,
   photoSub: {
     th: 'จบ วศ.บ. วิศวกรรมคอมพิวเตอร์ · ISC2 CC · 33 ใบรับรอง',
