@@ -1,14 +1,19 @@
 import { TRACKS, type TrackId } from '../data/tracks';
 import { renderTracksSection } from '../render/markup';
+import { sfx } from '../core/sfx';
 import type { Lang } from '../data/types';
 
 export class TrackTabsController {
   private container: HTMLElement;
   private lang: Lang;
   private activeTrack: TrackId = 'web';
-  private onPickForContact: (track: TrackId) => void;
+  private onPickForContact: (track: TrackId, packageLabel?: string) => void;
 
-  constructor(container: HTMLElement, lang: Lang, onPickForContact: (track: TrackId) => void) {
+  constructor(
+    container: HTMLElement,
+    lang: Lang,
+    onPickForContact: (track: TrackId, packageLabel?: string) => void
+  ) {
     this.container = container;
     this.lang = lang;
     this.onPickForContact = onPickForContact;
@@ -20,12 +25,24 @@ export class TrackTabsController {
     this.render();
   }
 
+  public selectTrack(next: TrackId, scrollIntoView = false) {
+    if (!TRACKS.some(t => t.id === next)) return;
+    if (next !== this.activeTrack) {
+      this.activeTrack = next;
+      this.render();
+    }
+    if (scrollIntoView) {
+      this.container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   public getActiveTrack(): TrackId {
     return this.activeTrack;
   }
 
   private render() {
     this.container.innerHTML = renderTracksSection(this.lang, this.activeTrack);
+    this.container.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => el.classList.add('is-in'));
   }
 
   private bind() {
@@ -36,6 +53,7 @@ export class TrackTabsController {
       if (tab?.dataset.trackTab) {
         const next = tab.dataset.trackTab as TrackId;
         if (next !== this.activeTrack && TRACKS.some(t => t.id === next)) {
+          sfx.play('switch');
           this.activeTrack = next;
           this.render();
           document.getElementById(`tab-${next}`)?.focus();
@@ -45,7 +63,8 @@ export class TrackTabsController {
 
       const pick = target?.closest<HTMLButtonElement>('[data-pick-track]');
       if (pick?.dataset.pickTrack) {
-        this.onPickForContact(pick.dataset.pickTrack as TrackId);
+        sfx.play('confirm');
+        this.onPickForContact(pick.dataset.pickTrack as TrackId, pick.dataset.pickPackage || '');
       }
     });
   }

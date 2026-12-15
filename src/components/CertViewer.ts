@@ -1,5 +1,6 @@
 import { CERTS, type CertCategory } from '../data/certs';
-import { renderCertsSection } from '../render/markup';
+import { renderCertsSection } from '../render/certsMarkup';
+import { sfx } from '../core/sfx';
 import type { Lang } from '../data/types';
 
 export class CertsController {
@@ -22,6 +23,7 @@ export class CertsController {
 
   private render() {
     this.container.innerHTML = renderCertsSection(this.lang, this.expanded, this.activeCat, this.selectedId);
+    this.container.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => el.classList.add('is-in'));
   }
 
   private bind() {
@@ -29,6 +31,7 @@ export class CertsController {
       const target = e.target instanceof Element ? e.target : null;
 
       if (target?.closest('#certs-toggle-all')) {
+        sfx.play('switch');
         this.expanded = !this.expanded;
         this.render();
         return;
@@ -38,6 +41,7 @@ export class CertsController {
       if (filterBtn?.dataset.certFilter) {
         const nextCat = filterBtn.dataset.certFilter as 'all' | CertCategory;
         if (nextCat !== this.activeCat) {
+          sfx.play('tick');
           this.activeCat = nextCat;
           const matching = nextCat === 'all' ? CERTS : CERTS.filter(c => c.category === nextCat);
           if (!matching.some(c => c.id === this.selectedId)) {
@@ -50,6 +54,7 @@ export class CertsController {
 
       const certBtn = target?.closest<HTMLButtonElement>('[data-cert-select]');
       if (certBtn?.dataset.certSelect && certBtn.dataset.certSelect !== this.selectedId) {
+        sfx.play('tick');
         this.selectedId = certBtn.dataset.certSelect;
         this.render();
       }

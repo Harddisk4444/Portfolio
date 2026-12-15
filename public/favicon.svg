@@ -1,6 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#FAF8F4"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#18181B" stroke-width="2.5"/>
-  <text x="31" y="42" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="27" fill="#18181B">GG</text>
-  <circle cx="51" cy="14" r="5" fill="#1D4ED8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#070B14"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#g-stroke)" stroke-width="1.5" stroke-opacity="0.5"/>
+  <path d="M22 18L12 32L22 46" stroke="#60A5FA" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 18L52 32L42 46" stroke="#818CF8" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M35 16L29 48" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="4.5" fill="#2563EB"/>
+  <defs>
+    <linearGradient id="g-stroke" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA"/>
+      <stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
 </svg>

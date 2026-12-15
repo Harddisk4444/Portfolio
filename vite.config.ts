@@ -1,11 +1,15 @@
 import { defineConfig, type Plugin } from 'vite';
 import { CERTS } from './src/data/certs';
+import { renderCertsSection } from './src/render/certsMarkup';
 import {
-  renderCertsSection,
   renderContactSection,
   renderFaqSection,
   renderHero,
+  renderJourneySection,
+  renderManifestoSection,
   renderNav,
+  renderQuickBriefMarkup,
+  renderStudioBreakSection,
   renderTracksSection,
   renderWorkSection
 } from './src/render/markup';
@@ -18,11 +22,15 @@ function staticContent(): Plugin {
   const slots: Record<string, () => string> = {
     '<!--@nav-->': () => renderNav('th'),
     '<!--@hero-->': () => renderHero('th'),
+    '<!--@manifesto-->': () => renderManifestoSection('th'),
+    '<!--@journey-->': () => renderJourneySection('th'),
     '<!--@tracks-->': () => renderTracksSection('th', 'web'),
     '<!--@work-->': () => renderWorkSection('th'),
+    '<!--@studio-break-->': () => renderStudioBreakSection('th'),
     '<!--@certs-->': () => renderCertsSection('th', false, 'all', defaultFeatured),
     '<!--@faq-->': () => renderFaqSection('th'),
-    '<!--@contact-->': () => renderContactSection('th', 'web')
+    '<!--@contact-->': () => renderContactSection('th', 'web'),
+    '<!--@quick-brief-->': () => renderQuickBriefMarkup('th', 'web')
   };
 
   return {
@@ -50,7 +58,7 @@ function preloadThaiFont(): Plugin {
       order: 'post',
       handler(_html, ctx) {
         const files = Object.keys(ctx.bundle ?? {}).filter(f =>
-          /ibm-plex-sans-thai-thai-(400|700).*\.woff2$/.test(f)
+          /(anuphan-thai-700|ibm-plex-sans-thai-thai-400).*\.woff2$/.test(f)
         );
         return files.map(font => ({
           tag: 'link',
@@ -62,10 +70,39 @@ function preloadThaiFont(): Plugin {
   };
 }
 
+function inlineCriticalCss(): Plugin {
+  return {
+    name: 'ggsk-inline-css',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const bundle = ctx.bundle ?? {};
+        for (const [fileName, chunk] of Object.entries(bundle)) {
+          if (fileName.endsWith('.css') && chunk.type === 'asset' && typeof chunk.source === 'string') {
+            const linkRe = new RegExp(`<link[^>]+href=["']\\.?\\/${fileName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}["'][^>]*>`, 'i');
+            if (linkRe.test(html)) {
+              const fixedCss = chunk.source.replace(/url\(\.\.\/fonts\//g, 'url(./assets/fonts/');
+              html = html.replace(linkRe, `<style>${fixedCss}</style>`);
+              delete bundle[fileName];
+            }
+          }
+        }
+        // Move entry module script to end of <body> so critical head fonts paint first on Slow 4G
+        const scriptMatch = html.match(/<script type="module"[^>]+src="[^"]+"[^>]*><\/script>/i);
+        if (scriptMatch) {
+          html = html.replace(scriptMatch[0], '').replace('</body>', `  ${scriptMatch[0]}\n</body>`);
+        }
+        return html;
+      }
+    }
+  };
+}
+
 export default defineConfig({
   base: './',
   appType: 'mpa',
-  plugins: [staticContent(), preloadThaiFont()],
+  plugins: [staticContent(), preloadThaiFont(), inlineCriticalCss()],
   esbuild: {
     drop: ['console', 'debugger']
   },
