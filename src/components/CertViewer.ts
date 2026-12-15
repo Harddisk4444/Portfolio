@@ -1,3 +1,4 @@
+import '../styles/modals.css';
 import { CERTS, type CertCategory } from '../data/certs';
 import { renderCertsSection } from '../render/certsMarkup';
 import { sfx } from '../core/sfx';

@@ -8,15 +8,18 @@ export class TrackTabsController {
   private lang: Lang;
   private activeTrack: TrackId = 'web';
   private onPickForContact: (track: TrackId, packageLabel?: string) => void;
+  private onAfterRender?: () => void;
 
   constructor(
     container: HTMLElement,
     lang: Lang,
-    onPickForContact: (track: TrackId, packageLabel?: string) => void
+    onPickForContact: (track: TrackId, packageLabel?: string) => void,
+    onAfterRender?: () => void
   ) {
     this.container = container;
     this.lang = lang;
     this.onPickForContact = onPickForContact;
+    this.onAfterRender = onAfterRender;
     this.bind();
   }
 
@@ -43,6 +46,7 @@ export class TrackTabsController {
   private render() {
     this.container.innerHTML = renderTracksSection(this.lang, this.activeTrack);
     this.container.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => el.classList.add('is-in'));
+    this.onAfterRender?.();
   }
 
   private bind() {

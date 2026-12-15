@@ -81,7 +81,13 @@ export class QuickBriefController {
 
       if (target?.closest('#quick-brief-launcher')) {
         sfx.play('switch');
-        dialog?.showModal();
+        void import('../styles/modals.css').then(() => {
+          if (!this.getDialog()) {
+            this.render('', true);
+          } else {
+            this.getDialog()?.showModal();
+          }
+        });
         return;
       }
 

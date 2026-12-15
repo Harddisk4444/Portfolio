@@ -15,6 +15,7 @@ export class ContactBoxController {
     this.container = container;
     this.lang = lang;
     this.bind();
+    this.syncLiveOutputs();
   }
 
   public setLang(lang: Lang) {

@@ -1,7 +1,7 @@
 import { sanitizeHTML } from '../core/security';
 import { PROFILE } from '../data/profile';
+import type { GallerySlide } from '../data/gallery';
 import { TRACKS, type BuyerTrack, type TrackId } from '../data/tracks';
-import { WORK_HIGHLIGHTS } from '../data/work';
 import { FAQS } from '../data/faq';
 import {
   HERO_KEYWORDS,
@@ -78,9 +78,7 @@ export function renderNav(lang: Lang): string {
 
 export function renderHero(lang: Lang): string {
   const phrases = HERO_PHRASES[lang];
-  const streamItems = [...HERO_KEYWORDS, ...HERO_KEYWORDS]
-    .map(k => `<li>${sanitizeHTML(k)}</li>`)
-    .join('');
+  const streamItems = HERO_KEYWORDS.map(k => `<li>${sanitizeHTML(k)}</li>`).join('');
 
   return `
     <div class="hero-stream" aria-hidden="true">
@@ -126,7 +124,7 @@ export function renderHero(lang: Lang): string {
         <figure class="creator-card">
           <img
             class="creator-card__avatar"
-            src="./assets/images/avatar-disk.webp"
+            src="./assets/images/avatar-thumb.webp"
             alt="${sanitizeHTML(t(PROFILE.name, lang))}"
             width="116"
             height="116"
@@ -191,15 +189,16 @@ export function renderJourneySection(lang: Lang): string {
             <div class="journey-card__art">
               <img
                 src="${card.plate}"
-                alt=""
-                width="640"
-                height="360"
+                alt="${sanitizeHTML(t(card.title, lang))}"
+                width="480"
+                height="300"
                 loading="lazy"
                 fetchpriority="low"
                 decoding="async">
-              <span class="journey-card__index">${card.num}</span>
+              <span class="journey-card__count">${t(card.countBadge, lang)}</span>
             </div>
             <div class="journey-card__body">
+              <p class="journey-card__kicker">${card.num}</p>
               <h3 class="journey-card__title">${t(card.title, lang)}</h3>
               <p class="journey-card__desc">${t(card.pitch, lang)}</p>
               <div class="journey-card__foot">
@@ -213,6 +212,61 @@ export function renderJourneySection(lang: Lang): string {
     </div>`;
 }
 
+export function renderGallery(
+  id: string,
+  slides: GallerySlide[],
+  lang: Lang,
+  opts: { browserTitle?: string; thumbMode?: 'thumbs' | 'pills' } = {}
+): string {
+  const first = slides[0];
+  if (!first) return '';
+  const thumbMode = opts.thumbMode ?? 'thumbs';
+
+  const navControls =
+    slides.length > 1
+      ? `<button type="button" class="gallery__nav-btn gallery__nav-btn--prev" data-gal-prev aria-label="${sanitizeHTML(t(UI.galPrev, lang))}">‹</button><button type="button" class="gallery__nav-btn gallery__nav-btn--next" data-gal-next aria-label="${sanitizeHTML(t(UI.galNext, lang))}">›</button>`
+      : '';
+
+  const stripHtml =
+    slides.length <= 1
+      ? ''
+      : thumbMode === 'pills'
+        ? `<div class="gallery__pills" data-gal-strip="pills" role="group" aria-label="${lang === 'th' ? 'เลือกภาพในแกลเลอรี' : 'Select gallery slide'}"></div>`
+        : `<div class="gallery__thumbs" data-gal-strip="thumbs" role="group" aria-label="${lang === 'th' ? 'เลือกภาพตัวอย่าง' : 'Select preview image'}"></div>`;
+
+  return `
+    <div class="gallery" data-gallery-id="${sanitizeHTML(id)}">
+      ${
+        opts.browserTitle
+          ? `<div class="browser-shot__bar">
+              <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="browser-url">${sanitizeHTML(opts.browserTitle)}</span>
+            </div>`
+          : ''
+      }
+      <div class="gallery__stage" data-gal-stage>
+        <button type="button" class="gallery__img-btn" data-gal-zoom aria-label="${sanitizeHTML(t(UI.galZoom, lang))}">
+          <img
+            class="gallery__img ${first.fit === 'contain' ? 'is-contain' : ''}"
+            data-gal-img
+            src="${first.src}"
+            alt="${sanitizeHTML(t(first.alt, lang))}"
+            width="${first.width}"
+            height="${first.height}"
+            loading="lazy"
+            fetchpriority="low"
+            decoding="async">
+        </button>
+        <span class="gallery__badge" data-gal-badge ${first.badge ? '' : 'hidden'}>${sanitizeHTML(first.badge || '')}</span>
+        <span class="gallery__counter" data-gal-counter>1 / ${slides.length}</span>
+        ${navControls}
+        <button type="button" class="gallery__zoom-btn" data-gal-zoom aria-label="${sanitizeHTML(t(UI.galZoom, lang))}">↗ <span>${t(UI.galZoom, lang)}</span></button>
+      </div>
+      <p class="gallery__caption" data-gal-caption>${sanitizeHTML(t(first.caption, lang))}</p>
+      ${stripHtml}
+    </div>`;
+}
+
 function renderTrackProof(track: BuyerTrack, lang: Lang): string {
   const proof = track.proof;
   const linksHtml = proof.links
@@ -222,42 +276,29 @@ function renderTrackProof(track: BuyerTrack, lang: Lang): string {
     })
     .join('');
 
-  if (proof.kind === 'before-after') {
-    return `
-      <div class="proof-box">
-        <p class="proof-badge">${t(UI.proofBadge, lang)}</p>
-        <div class="before-after">
+  const baHtml =
+    proof.kind === 'gallery-with-ba' && proof.beforeText && proof.afterText
+      ? `<div class="before-after before-after--compact">
           <div class="ba-col">
             <p class="ba-label">${t(proof.beforeLabel!, lang)}</p>
-            <p class="ba-text">${t(proof.beforeText!, lang)}</p>
+            <p class="ba-text">${t(proof.beforeText, lang)}</p>
           </div>
           <div class="ba-col ba-col--after">
             <p class="ba-label">${t(proof.afterLabel!, lang)}</p>
-            <p class="ba-text">${t(proof.afterText!, lang)}</p>
+            <p class="ba-text">${t(proof.afterText, lang)}</p>
           </div>
         </div>
-        ${proof.footnote ? `<p class="proof-footnote">${t(proof.footnote, lang)}</p>` : ''}
-        <p class="proof-caption">${t(proof.caption, lang)}</p>
-        <div class="proof-links">${linksHtml}</div>
-      </div>`;
-  }
+        ${proof.footnote ? `<p class="proof-footnote">${t(proof.footnote, lang)}</p>` : ''}`
+      : '';
 
   return `
     <div class="proof-box">
       <p class="proof-badge">${t(UI.proofBadge, lang)}</p>
-      ${
-        proof.browserTitle
-          ? `<div class="browser-shot">
-              <div class="browser-shot__bar">
-                <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="browser-url">${sanitizeHTML(proof.browserTitle)}</span>
-              </div>
-              <img src="${proof.image}" alt="${sanitizeHTML(t(proof.alt!, lang))}" width="${proof.width}" height="${proof.height}" loading="lazy" decoding="async">
-            </div>`
-          : `<div class="media-shot">
-              <img src="${proof.image}" alt="${sanitizeHTML(t(proof.alt!, lang))}" width="${proof.width}" height="${proof.height}" loading="lazy" decoding="async">
-            </div>`
-      }
+      ${renderGallery(`track-${track.id}`, proof.slides, lang, {
+        browserTitle: proof.browserTitle,
+        thumbMode: 'thumbs'
+      })}
+      ${baHtml}
       <p class="proof-caption">${t(proof.caption, lang)}</p>
       <div class="proof-links">${linksHtml}</div>
     </div>`;
@@ -329,38 +370,6 @@ export function renderTracksSection(lang: Lang, activeTrack: TrackId = 'web'): s
         </div>
 
         ${renderTrackProof(current, lang)}
-      </div>
-    </div>`;
-}
-
-export function renderWorkSection(lang: Lang): string {
-  return `
-    <div class="wrap">
-      <div class="section-head" data-reveal>
-        <p class="eyebrow eyebrow--dark">${t(UI.workEyebrow, lang)}</p>
-        <h2 class="section-title" id="work-title">${t(UI.workHeading, lang)}</h2>
-        <p class="section-lede">${t(UI.workSub, lang)}</p>
-      </div>
-
-      <div class="work-bento" data-reveal>
-        ${WORK_HIGHLIGHTS.map(
-          (item, idx) => `
-          <article class="work-card ${idx === 0 ? 'work-card--featured' : ''}">
-            <div class="work-card__media">
-              <img src="${item.image}" alt="${sanitizeHTML(t(item.alt, lang))}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
-            </div>
-            <div class="work-card__body">
-              <p class="work-card__tag">${t(item.tag, lang)}</p>
-              <h3 class="work-card__title">${t(item.title, lang)}</h3>
-              <p class="work-card__summary">${t(item.summary, lang)}</p>
-              <div class="work-card__links">
-                ${item.links
-                  .map(lk => `<a href="${lk.url}" target="_blank" rel="noopener noreferrer">${t(lk.label, lang)} →</a>`)
-                  .join('')}
-              </div>
-            </div>
-          </article>`
-        ).join('')}
       </div>
     </div>`;
 }
@@ -493,7 +502,7 @@ export function renderContactSection(
             <button type="button" class="btn btn-line" id="contact-send-line">${t(UI.contactSendLine, lang)}</button>
             <button type="button" class="btn btn-primary" id="contact-send-messenger">${t(UI.contactSendMessenger, lang)}</button>
             <button type="button" class="btn btn-outline" id="contact-copy-btn">${t(UI.contactCopyBtn, lang)}</button>
-            <a class="btn btn-outline" id="contact-send-email" href="mailto:${PROFILE.links.email}?subject=${encodeURIComponent(lang === 'th' ? 'สอบถามงานกับฮาร์ดดิสก์ (ggsk.dev)' : 'Project inquiry via ggsk.dev')}&body=${encodeURIComponent(defaultMsg)}">${t(UI.contactEmailBtn, lang)}</a>
+            <a class="btn btn-outline" id="contact-send-email" href="mailto:${PROFILE.links.email}">${t(UI.contactEmailBtn, lang)}</a>
           </div>
         </div>
 
@@ -518,22 +527,13 @@ export function renderContactSection(
 export function renderQuickBriefMarkup(
   lang: Lang,
   selectedTrack: TrackId = 'web',
-  selectedPackage = ''
+  selectedPackage = '',
+  includeDialog = true
 ): string {
   const tr = TRACKS.find(x => x.id === selectedTrack) ?? TRACKS[0];
 
-  return `
-    <button
-      type="button"
-      class="qb-launcher"
-      id="quick-brief-launcher"
-      aria-haspopup="dialog"
-      aria-controls="quick-brief-dialog">
-      <span class="qb-launcher__dot" aria-hidden="true"></span>
-      <span>${t(UI.qbLauncher, lang)}</span>
-    </button>
-
-    <dialog class="quick-brief-dialog" id="quick-brief-dialog" aria-labelledby="qb-title">
+  const dialogHtml = includeDialog
+    ? `<dialog class="quick-brief-dialog" id="quick-brief-dialog" aria-labelledby="qb-title">
       <div class="qb-modal__head">
         <div>
           <h2 id="qb-title">${t(UI.qbTitle, lang)}</h2>
@@ -577,6 +577,44 @@ export function renderQuickBriefMarkup(
           <button type="button" class="btn btn-primary btn-sm" id="qb-send-messenger">${t(UI.contactSendMessenger, lang)}</button>
           <button type="button" class="btn btn-outline btn-sm" id="qb-go-full">${t(UI.qbGoFull, lang)}</button>
         </div>
+      </div>
+    </dialog>`
+    : '';
+
+  return `
+    <button
+      type="button"
+      class="qb-launcher"
+      id="quick-brief-launcher"
+      aria-haspopup="dialog"
+      aria-controls="quick-brief-dialog">
+      <span class="qb-launcher__dot" aria-hidden="true"></span>
+      <span>${t(UI.qbLauncher, lang)}</span>
+    </button>${dialogHtml}`;
+}
+
+export function renderLightboxMarkup(lang: Lang): string {
+  return `
+    <dialog class="lightbox-dialog" id="gallery-lightbox" aria-label="${sanitizeHTML(t(UI.galZoom, lang))}">
+      <div class="lb-head">
+        <div class="lb-head__meta">
+          <span class="lb-badge" id="lb-badge" hidden></span>
+          <span class="lb-counter" id="lb-counter">1 / 1</span>
+        </div>
+        <button type="button" class="lb-close" id="lb-close" aria-label="${sanitizeHTML(t(UI.lbClose, lang))}">×</button>
+      </div>
+      <div class="lb-stage">
+        <button type="button" class="lb-nav lb-nav--prev" id="lb-prev" aria-label="${sanitizeHTML(t(UI.galPrev, lang))}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6"/></svg>
+        </button>
+        <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+        <button type="button" class="lb-nav lb-nav--next" id="lb-next" aria-label="${sanitizeHTML(t(UI.galNext, lang))}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg>
+        </button>
+      </div>
+      <div class="lb-foot">
+        <p class="lb-caption" id="lb-caption"></p>
+        <a class="btn btn-ghost-dark btn-sm" id="lb-verify" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
       </div>
     </dialog>`;
 }

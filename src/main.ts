@@ -1,5 +1,6 @@
 import type { CertsController } from './components/CertViewer';
 import { ContactBoxController } from './components/ContactBox';
+import type { GalleryController } from './components/GalleryController';
 import { HeroCanvasController } from './components/HeroCanvas';
 import { QuickBriefController } from './components/QuickBrief';
 import { ScrollDirector } from './components/ScrollDirector';
@@ -12,10 +13,10 @@ import {
   renderFaqSection,
   renderHero,
   renderJourneySection,
+  renderLightboxMarkup,
   renderManifestoSection,
   renderNav,
-  renderStudioBreakSection,
-  renderWorkSection
+  renderStudioBreakSection
 } from './render/markup';
 
 const LANG_KEY = 'ggsk_lang';
@@ -54,16 +55,38 @@ function init() {
   const faqEl = document.getElementById('faq');
   const contactEl = document.getElementById('contact');
   const quickBriefEl = document.getElementById('quick-brief-root');
+  const lightboxEl = document.getElementById('lightbox-root');
   const footerNoteEl = document.getElementById('footer-note');
 
   const heroCanvas = new HeroCanvasController();
   const scrollDirector = new ScrollDirector();
 
+  let galleryCtrl: GalleryController | null = null;
+  let galleryLoading: Promise<GalleryController> | null = null;
+  const ensureGallery = (): Promise<GalleryController> => {
+    if (galleryCtrl) return Promise.resolve(galleryCtrl);
+    if (!galleryLoading) {
+      galleryLoading = import('./components/GalleryController').then(mod => {
+        galleryCtrl = new mod.GalleryController(lang);
+        galleryCtrl.refresh();
+        return galleryCtrl;
+      });
+    }
+    return galleryLoading;
+  };
+
   const contactCtrl = contactEl ? new ContactBoxController(contactEl, lang) : null;
   const tracksCtrl = tracksEl
-    ? new TrackTabsController(tracksEl, lang, (trackId: TrackId, packageLabel?: string) => {
-        contactCtrl?.selectTrack(trackId, true, packageLabel ?? '');
-      })
+    ? new TrackTabsController(
+        tracksEl,
+        lang,
+        (trackId: TrackId, packageLabel?: string) => {
+          contactCtrl?.selectTrack(trackId, true, packageLabel ?? '');
+        },
+        () => {
+          void ensureGallery().then(g => g.refresh());
+        }
+      )
     : null;
   const quickBriefCtrl = quickBriefEl
     ? new QuickBriefController(quickBriefEl, lang, (trackId, pkg, note) => {
@@ -86,7 +109,6 @@ function init() {
     return certsLoading;
   };
 
-  // Lazy-hydrate certs on first click inside #certs (replaying the click cleanly)
   if (certsEl) {
     certsEl.addEventListener(
       'click',
@@ -108,6 +130,21 @@ function init() {
     );
   }
 
+  // Ensure gallery activates immediately if user clicks before idle callback
+  document.addEventListener(
+    'click',
+    e => {
+      if (galleryCtrl) return;
+      const btn = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-gal-prev],[data-gal-next],[data-gal-index],[data-gal-zoom]') : null;
+      if (!btn) return;
+      e.preventDefault();
+      void ensureGallery().then(() => {
+        btn.click();
+      });
+    },
+    { capture: true }
+  );
+
   const mountCanvas = () => {
     const canvas = document.getElementById('hero-canvas');
     heroCanvas.mount(canvas instanceof HTMLCanvasElement ? canvas : null);
@@ -120,15 +157,24 @@ function init() {
     if (heroEl) heroEl.innerHTML = renderHero(nextLang);
     if (manifestoEl) manifestoEl.innerHTML = renderManifestoSection(nextLang);
     if (journeyEl) journeyEl.innerHTML = renderJourneySection(nextLang);
-    if (workEl) workEl.innerHTML = renderWorkSection(nextLang);
     if (studioBreakEl) studioBreakEl.innerHTML = renderStudioBreakSection(nextLang);
     if (faqEl) faqEl.innerHTML = renderFaqSection(nextLang);
+    if (lightboxEl) lightboxEl.innerHTML = renderLightboxMarkup(nextLang);
     if (footerNoteEl) footerNoteEl.textContent = t(UI.footerNote, nextLang);
 
     tracksCtrl?.setLang(nextLang);
     contactCtrl?.setLang(nextLang);
     quickBriefCtrl?.setLang(nextLang);
     void ensureCerts().then(ctrl => ctrl?.setLang(nextLang));
+    if (workEl) {
+      void import('./render/workMarkup').then(mod => {
+        workEl.innerHTML = mod.renderWorkSection(nextLang);
+        workEl.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => el.classList.add('is-in'));
+        void ensureGallery().then(g => g.setLang(nextLang));
+      });
+    } else {
+      void ensureGallery().then(g => g.setLang(nextLang));
+    }
 
     sfx.syncButtons();
     mountCanvas();
@@ -136,12 +182,26 @@ function init() {
   };
 
   if (lang === 'en') {
+    void import('./styles/modals.css');
     renderAll('en');
     scrollDirector.start();
   } else {
     sfx.syncButtons();
-    scrollDirector.start();
+    requestAnimationFrame(() => scrollDirector.start());
     scheduleIdle(mountCanvas, 500);
+    if (window.location.hash && window.location.hash !== '#top') {
+      void import('./styles/modals.css');
+    }
+    const wakeBelowFold = () => {
+      window.removeEventListener('scroll', wakeBelowFold);
+      window.removeEventListener('pointerdown', wakeBelowFold);
+      window.removeEventListener('keydown', wakeBelowFold);
+      void import('./styles/modals.css');
+      void ensureGallery();
+    };
+    window.addEventListener('scroll', wakeBelowFold, { passive: true, once: true });
+    window.addEventListener('pointerdown', wakeBelowFold, { passive: true, once: true });
+    window.addEventListener('keydown', wakeBelowFold, { passive: true, once: true });
   }
 
   document.addEventListener('click', e => {

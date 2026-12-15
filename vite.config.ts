@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite';
 import { CERTS } from './src/data/certs';
 import { renderCertsSection } from './src/render/certsMarkup';
+import { renderWorkSection } from './src/render/workMarkup';
 import {
   renderContactSection,
   renderFaqSection,
@@ -10,8 +11,7 @@ import {
   renderNav,
   renderQuickBriefMarkup,
   renderStudioBreakSection,
-  renderTracksSection,
-  renderWorkSection
+  renderTracksSection
 } from './src/render/markup';
 
 const CSP =
@@ -30,7 +30,8 @@ function staticContent(): Plugin {
     '<!--@certs-->': () => renderCertsSection('th', false, 'all', defaultFeatured),
     '<!--@faq-->': () => renderFaqSection('th'),
     '<!--@contact-->': () => renderContactSection('th', 'web'),
-    '<!--@quick-brief-->': () => renderQuickBriefMarkup('th', 'web')
+    '<!--@quick-brief-->': () => renderQuickBriefMarkup('th', 'web', '', false),
+    '<!--@lightbox-->': () => ''
   };
 
   return {
@@ -58,12 +59,12 @@ function preloadThaiFont(): Plugin {
       order: 'post',
       handler(_html, ctx) {
         const files = Object.keys(ctx.bundle ?? {}).filter(f =>
-          /(anuphan-thai-700|ibm-plex-sans-thai-thai-400).*\.woff2$/.test(f)
+          /anuphan-thai-700.*\.woff2$/.test(f)
         );
         return files.map(font => ({
           tag: 'link',
           attrs: { rel: 'preload', href: `./${font}`, as: 'font', type: 'font/woff2', crossorigin: '' },
-          injectTo: 'head' as const
+          injectTo: 'head-prepend' as const
         }));
       }
     }
@@ -93,6 +94,15 @@ function inlineCriticalCss(): Plugin {
         if (scriptMatch) {
           html = html.replace(scriptMatch[0], '').replace('</body>', `  ${scriptMatch[0]}\n</body>`);
         }
+        // Trim redundant indentation and minify JSON-LD for sub-14KB TCP first-window delivery
+        html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i, (_m, json) => {
+          try {
+            return `<script type="application/ld+json">${JSON.stringify(JSON.parse(json))}</script>`;
+          } catch {
+            return _m;
+          }
+        });
+        html = html.replace(/>\s*\n\s*</g, '><').replace(/[ \t]{2,}/g, ' ');
         return html;
       }
     }

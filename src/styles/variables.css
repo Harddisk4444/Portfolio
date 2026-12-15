@@ -6,7 +6,7 @@
  * All foreground/background pairs verified WCAG AA/AAA.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ─── Anuphan (Display, Thai + Latin) ─── */
+/* ─── Anuphan (Display, Thai) ─── */
 @font-face {
   font-family: 'Anuphan';
   src: url('../assets/fonts/anuphan-thai-700-normal.woff2') format('woff2');
@@ -15,31 +15,15 @@
   font-display: swap;
   unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
 }
-@font-face {
-  font-family: 'Anuphan';
-  src: url('../assets/fonts/anuphan-latin-700-normal.woff2') format('woff2');
-  font-weight: 500 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+FEFF, U+FFFD;
-}
 
-/* ─── IBM Plex Sans Thai (Thai + Latin Body) ─── */
+/* ─── IBM Plex Sans Thai (Thai Body) ─── */
 @font-face {
   font-family: 'IBM Plex Sans Thai';
   src: url('../assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2') format('woff2');
-  font-weight: 400 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
-}
-@font-face {
-  font-family: 'IBM Plex Sans Thai';
-  src: url('../assets/fonts/ibm-plex-sans-thai-latin-400-normal.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+FEFF, U+FFFD;
+  unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC;
 }
 
 :root {

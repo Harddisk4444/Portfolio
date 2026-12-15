@@ -28,6 +28,11 @@ export class ScrollDirector {
   }
 
   public refresh(): void {
+    const stream = document.querySelector<HTMLElement>('.hero-stream__track');
+    if (stream && !stream.dataset.cloned && !this.reducedMotion) {
+      stream.innerHTML += stream.innerHTML;
+      stream.dataset.cloned = '1';
+    }
     this.setupPhraseRotator();
     this.setupRevealObserver();
     this.setupCounterObserver();

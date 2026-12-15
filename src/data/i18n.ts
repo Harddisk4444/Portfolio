@@ -74,6 +74,7 @@ export const JOURNEY_CARDS: {
   id: TrackId;
   num: string;
   plate: string;
+  countBadge: LocalizedText;
   title: LocalizedText;
   pitch: LocalizedText;
   fromPrice: LocalizedText;
@@ -81,7 +82,8 @@ export const JOURNEY_CARDS: {
   {
     id: 'web',
     num: '01',
-    plate: './assets/images/editorial/plate-web.webp',
+    plate: './assets/images/gallery/journey-web.webp',
+    countBadge: { th: '5 ภาพจริง', en: '5 real shots' },
     title: { th: 'เว็บไซต์ & Web App', en: 'Web & Web App' },
     pitch: {
       th: 'หน้าเว็บโหลดไว รองรับมือถือ 2 ภาษา และระบบหลังบ้านพร้อม HTTPS',
@@ -92,7 +94,8 @@ export const JOURNEY_CARDS: {
   {
     id: 'ai',
     num: '02',
-    plate: './assets/images/editorial/plate-ai.webp',
+    plate: './assets/images/gallery/journey-ai.webp',
+    countBadge: { th: '4 ภาพจริง', en: '4 real shots' },
     title: { th: 'ระบบ AI & Automation', en: 'AI & Automation' },
     pitch: {
       th: 'บอทตอบ LINE จากไฟล์ร้าน และ Pipeline สรุปรายงาน Word/PDF อัตโนมัติ',
@@ -103,7 +106,8 @@ export const JOURNEY_CARDS: {
   {
     id: 'media',
     num: '03',
-    plate: './assets/images/editorial/plate-media.webp',
+    plate: './assets/images/gallery/journey-media.webp',
+    countBadge: { th: '5 ภาพจริง', en: '5 real shots' },
     title: { th: 'ตัดต่อคลิป & 3D GFX', en: 'Video & 3D GFX' },
     pitch: {
       th: 'คลิปสั้น Reels/TikTok/Shorts จังหวะคม ซับอ่านง่าย และภาพเรนเดอร์ Blender 3D',
@@ -114,7 +118,8 @@ export const JOURNEY_CARDS: {
   {
     id: 'roblox',
     num: '04',
-    plate: './assets/images/editorial/plate-roblox.webp',
+    plate: './assets/images/gallery/journey-roblox.webp',
+    countBadge: { th: '5 ภาพจริง', en: '5 real shots' },
     title: { th: 'ระบบเกม Roblox', en: 'Roblox Systems' },
     pitch: {
       th: 'สคริปต์ Luau แยก Server/Client กันโกง DataStore, Combat และ UI มือถือ',
@@ -169,13 +174,17 @@ export const UI = {
   tracksFreeNote: { th: 'ประเมินราคาฟรีตามสโคป', en: 'Free scope quote' },
   tracksSelectBtn: { th: 'เลือกสายงานนี้เพื่อเล่าไอเดีย', en: 'Use this track for inquiry' },
   tracksPickTier: { th: 'เลือกแพ็กเกจนี้ →', en: 'Pick this tier →' },
-  proofBadge: { th: 'VERIFIED PROOF · หลักฐานงานจริง', en: 'VERIFIED PROOF' },
+  proofBadge: { th: 'VERIFIED PROOF · แกลเลอรีงานจริง', en: 'VERIFIED REAL GALLERY' },
+  galPrev: { th: 'ภาพก่อนหน้า', en: 'Previous slide' },
+  galNext: { th: 'ภาพถัดไป', en: 'Next slide' },
+  galZoom: { th: 'ขยายเต็มจอ', en: 'Zoom full screen' },
+  lbClose: { th: 'ปิดภาพขยายเต็มจอ', en: 'Close full-screen preview' },
 
   workEyebrow: { th: '03 · SHIPPED EVIDENCE', en: '03 · SHIPPED EVIDENCE' },
   workHeading: { th: 'หลักฐานและผลงานที่เปิดเผยได้จริง', en: 'Verified Work & Proof' },
   workSub: {
-    th: 'คัดเฉพาะงานที่มีลิงก์เปิดดู เล่น หรือตรวจสอบได้จริง ไม่ใช้ภาพจำลอง',
-    en: 'Real sites, playable games, channels, and awards — no synthetic mockups.'
+    th: 'คัดเฉพาะงานและใบรับรองจริงที่เปิดดู เล่น หรือตรวจสอบได้ 100% กดเลื่อนดูหลายภาพหรือคลิกที่ภาพเพื่อขยายเต็มจอ',
+    en: 'Real sites, playable games, content pipelines, and 19 Cyber credentials — browse slides or click any frame to zoom.'
   },
 
   studioBreakSub: {
