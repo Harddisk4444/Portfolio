@@ -2,6 +2,7 @@ import { sanitizeHTML } from '../core/security';
 import { PROFILE } from '../data/profile';
 import type { GallerySlide } from '../data/gallery';
 import { TRACKS, type BuyerTrack, type TrackId } from '../data/tracks';
+import { GUIDE_LINKS, SERVICE_LINKS } from '../data/seoLinks';
 import { FAQS } from '../data/faq';
 import {
   HERO_KEYWORDS,
@@ -36,6 +37,7 @@ export function renderNav(lang: Lang): string {
         <a href="#journey">${t(UI.navTracks, lang)}</a>
         <a href="#work">${t(UI.navWork, lang)}</a>
         <a href="#certs">${t(UI.navCerts, lang)}</a>
+        <a href="/guides/">${lang === 'th' ? 'คู่มือจ้างงาน' : 'Guides'}</a>
         <a href="#contact">${t(UI.navContact, lang)}</a>
       </nav>
       <div class="topbar__actions">
@@ -68,6 +70,7 @@ export function renderNav(lang: Lang): string {
             <a href="#journey">${t(UI.navTracks, lang)}</a>
             <a href="#work">${t(UI.navWork, lang)}</a>
             <a href="#certs">${t(UI.navCerts, lang)}</a>
+            <a href="/guides/">${lang === 'th' ? 'คู่มือจ้างงาน' : 'Hiring Guides'}</a>
             <a href="#contact">${t(UI.navContact, lang)}</a>
             <a href="${PROFILE.links.lineUrl}" target="_blank" rel="noopener noreferrer">LINE: ${PROFILE.links.lineId}</a>
           </nav>
@@ -366,11 +369,21 @@ export function renderTracksSection(lang: Lang, activeTrack: TrackId = 'web'): s
           <div class="track-panel__actions">
             <button type="button" class="btn btn-primary" data-pick-track="${current.id}">${t(UI.tracksSelectBtn, lang)}</button>
             <a class="btn btn-ghost-dark" href="${PROFILE.links.fastworkUrl}" target="_blank" rel="noopener noreferrer">${t(UI.ctaFastwork, lang)}</a>
+            <a class="btn btn-ghost-dark" href="${SERVICE_LINKS.find(s => s.trackId === current.id)?.path ?? '/services/web/'}">${lang === 'th' ? 'อ่านหน้าบริการเต็ม & FAQ →' : 'Full Service & FAQ →'}</a>
           </div>
         </div>
 
         ${renderTrackProof(current, lang)}
       </div>
+
+      <nav class="track-seo-links" aria-label="${lang === 'th' ? 'หน้าบริการแยกตามสายงาน' : 'Dedicated service pages'}">
+        <span class="track-seo-links__label">${lang === 'th' ? 'หน้าบริการเฉพาะทาง:' : 'Dedicated service pages:'}</span>
+        ${SERVICE_LINKS.map(svc => {
+          const tr = TRACKS.find(x => x.id === svc.trackId);
+          return `<a href="${svc.path}">${t(tr!.tabLabel, lang)}</a>`;
+        }).join('')}
+        <a href="/guides/">${lang === 'th' ? 'คู่มือเตรียมตัวก่อนจ้างงาน →' : 'Hiring Guides →'}</a>
+      </nav>
     </div>`;
 }
 
@@ -406,6 +419,13 @@ export function renderFaqSection(lang: Lang): string {
         <p class="eyebrow">${t(UI.faqEyebrow, lang)}</p>
         <h2 class="section-title" id="faq-title">${t(UI.faqHeading, lang)}</h2>
         <p class="section-lede">${t(UI.faqSub, lang)}</p>
+        <nav class="faq-guides" aria-label="${lang === 'th' ? 'คู่มือเตรียมตัวก่อนจ้างงาน' : 'Hiring guides'}">
+          <p class="faq-guides__title">${lang === 'th' ? 'คู่มือเตรียมตัว & เช็กราคาก่อนจ้าง' : 'Pricing & Hiring Guides'}</p>
+          <ul>
+            ${GUIDE_LINKS.map(g => `<li><a href="${g.path}">${sanitizeHTML(lang === 'th' ? g.titleTh : g.titleEn)}</a></li>`).join('')}
+          </ul>
+          <a class="faq-guides__all" href="/guides/">${lang === 'th' ? 'ดูคู่มือทั้งหมด →' : 'View all guides →'}</a>
+        </nav>
       </div>
       <div class="faq-list" data-reveal>
         ${FAQS.map(

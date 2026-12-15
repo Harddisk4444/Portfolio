@@ -1,6 +1,14 @@
 import { defineConfig, type Plugin } from 'vite';
 import { CERTS } from './src/data/certs';
+import { GUIDE_SEO_PAGES, SERVICE_SEO_PAGES } from './src/data/seo';
 import { renderCertsSection } from './src/render/certsMarkup';
+import {
+  buildHomeJsonLd,
+  buildSitemapXml,
+  renderGuideSeoPage,
+  renderGuidesHubPage,
+  renderServiceSeoPage
+} from './src/render/seoPages';
 import { renderWorkSection } from './src/render/workMarkup';
 import {
   renderContactSection,
@@ -20,6 +28,7 @@ const CSP =
 function staticContent(): Plugin {
   const defaultFeatured = CERTS.find(c => c.featured)?.id ?? CERTS[0].id;
   const slots: Record<string, () => string> = {
+    '<!--@jsonld-->': () => buildHomeJsonLd(),
     '<!--@nav-->': () => renderNav('th'),
     '<!--@hero-->': () => renderHero('th'),
     '<!--@manifesto-->': () => renderManifestoSection('th'),
@@ -109,10 +118,54 @@ function inlineCriticalCss(): Plugin {
   };
 }
 
+function emitSeoSubpages(): Plugin {
+  return {
+    name: 'ggsk-seo-subpages',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      const bundleFiles = Object.keys(bundle);
+      const displayFont = bundleFiles.find(f => /anuphan-thai-700.*\.woff2$/.test(f));
+      const bodyFont = bundleFiles.find(f => /ibm-plex-sans-thai-thai-400.*\.woff2$/.test(f));
+      const fonts = {
+        displayWoff2: displayFont ? `/${displayFont}` : '/assets/fonts/anuphan-thai-700-normal.woff2',
+        bodyWoff2: bodyFont ? `/${bodyFont}` : '/assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2'
+      };
+
+      for (const svc of SERVICE_SEO_PAGES) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `services/${svc.slug}/index.html`,
+          source: renderServiceSeoPage(svc, fonts)
+        });
+      }
+
+      this.emitFile({
+        type: 'asset',
+        fileName: 'guides/index.html',
+        source: renderGuidesHubPage(fonts)
+      });
+
+      for (const guide of GUIDE_SEO_PAGES) {
+        this.emitFile({
+          type: 'asset',
+          fileName: `guides/${guide.slug}/index.html`,
+          source: renderGuideSeoPage(guide, fonts)
+        });
+      }
+
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: buildSitemapXml()
+      });
+    }
+  };
+}
+
 export default defineConfig({
   base: './',
   appType: 'mpa',
-  plugins: [staticContent(), preloadThaiFont(), inlineCriticalCss()],
+  plugins: [staticContent(), preloadThaiFont(), inlineCriticalCss(), emitSeoSubpages()],
   esbuild: {
     drop: ['console', 'debugger']
   },

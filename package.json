@@ -7,6 +7,7 @@
     "dev": "vite --host",
     "build": "tsc && vite build",
     "preview": "vite preview",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "verify:lighthouse": "node scripts/verify-lighthouse.mjs"
   },
   "devDependencies": {

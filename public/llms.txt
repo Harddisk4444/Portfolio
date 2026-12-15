@@ -1,21 +1,32 @@
-# Nattachai Atchariyakul (Harddisk) — ggsk.dev
+# Nattachai Atchariyakul (Harddisk / ฮาร์ดดิสก์) — ggsk.dev
 
-> Freelance portfolio of Nattachai Atchariyakul (Computer Engineering graduate, Pibulsongkram Rajabhat University; ISC2 CC certified). Available directly for website/web app builds, AI workflow automation, short-form video editing & 3D graphics, and Roblox Studio Luau/UI development.
+> Freelance engineering & creative studio of Nattachai Atchariyakul (B.Eng. Computer Engineering, ISC2 CC certified, 33 verified certificates). Direct-to-builder hiring (zero middlemen, free scoping & quote) for websites/web apps, AI workflow automation & LINE chatbots, short-form video editing & 3D GFX, and Roblox Studio Luau/UI development.
 
-## Services & Starting Rates
+## Dedicated Service Landing Pages (Thai & English Hiring)
 
-- [Services & Rates](https://ggsk.dev/#tracks): Single-page landing site (from ฿2,500 · 3–5 days), bilingual business/portfolio site (from ฿6,900 · 5–10 days), web app/dashboard (from ฿14,900+ · 10–14 days); AI script/prompt flow (from ฿1,900 · 2–3 days), chatbot with LINE/Sheets (from ฿4,900 · 4–6 days), automated DOCX/PDF pipeline (from ฿11,900+); YouTube cover/3D GFX (from ฿450), Reels/TikTok short cut (from ฿750), 5-short pack (from ฿3,400); Roblox Luau/UI systems (from ฿600–฿9,900+).
+- [รับทำเว็บไซต์ Landing Page & Web App](https://ggsk.dev/services/web/): Single-page landing site (from ฿2,500 · 3–5 days), bilingual business/portfolio site (from ฿6,900 · 5–10 days), web app/dashboard (from ฿14,900+ · 10–14 days). Lighthouse 100 performance, HTTPS & SEO ready.
+- [รับทำระบบ AI Automation & LINE Chatbot](https://ggsk.dev/services/ai/): Single-task script/prompt flow (from ฿1,900 · 2–3 days), LINE Chatbot grounded in PDF/Google Sheets (from ฿4,900 · 4–6 days), automated multi-source DOCX/PDF reporting pipeline (from ฿11,900+). Runs on client's own API keys.
+- [รับตัดต่อคลิปสั้น Reels/TikTok/Shorts & ปก YouTube 3D GFX](https://ggsk.dev/services/video/): YouTube thumbnail / 3D GFX render (from ฿450), short-form vertical edit ≤60s with mobile-safe Thai/EN captions (from ฿750), 5-short pack or 3–8m video (from ฿3,400).
+- [รับเขียนสคริปต์ Roblox Studio (Luau), DataStore & UI/VFX](https://ggsk.dev/services/roblox/): Bug fix / small system (from ฿600), core gameplay system Shop/Quest/Combat + DataStore (from ฿2,900), full core loop + mobile UI/VFX (from ฿9,900+). Server-authoritative anti-exploit architecture.
 
-## Real Evidence & Work
+## Thai Hiring & Pricing Guides
 
-- [Soul Hunt & Official Website](https://soulhunt.ggsk.dev/): Live Roblox Action RPG on [Roblox](https://www.roblox.com/games/74464811278655) plus its fast bilingual landing and guide site.
-- [Short-Form Video & 3D GFX](https://www.tiktok.com/@hddggsk): Published short-form video edits and Blender 3D artwork on [TikTok](https://www.tiktok.com/@hddggsk) and [YouTube](https://www.youtube.com/@hddGGSK).
-- [PSRU Cyber Hackathon & CyberChoice CTF](https://github.com/Harddisk4444): University 1st Runner-Up certificate and Dockerized CTFd Projector UI platform.
-- [33 Verified Certificates](https://ggsk.dev/#certs): Highlighted ISC2 CC, AttackIQ Foundations of CTI (Oct 2026), BDE × TH AiPASS × Google for Education AI Toolkit (Aug 2026), NCSA Quantum Readiness (May 2026), NCSA AI CTF 2026, Google Digital Marketing & E-commerce, plus the [Facebook Certificates Album](https://www.facebook.com/media/set/?set=a.1240868353303788&type=3).
+- [ศูนย์รวมคู่มือเตรียมตัวก่อนจ้างงาน](https://ggsk.dev/guides/)
+- [จ้างทำเว็บไซต์ราคาเท่าไหร่? เช็กลิสต์เตรียมข้อมูลก่อนจ้างทำเว็บ](https://ggsk.dev/guides/website-pricing-guide/)
+- [ทำ LINE Chatbot AI ตอบลูกค้าจาก PDF & ระบบออกรายงานอัตโนมัติ](https://ggsk.dev/guides/line-ai-chatbot-guide/)
+- [จ้างตัดต่อคลิปสั้น Reels / TikTok / Shorts เตรียมไฟล์ยังไงให้คนไม่ปัดหนีใน 3 วิ](https://ggsk.dev/guides/short-video-editing-guide/)
+- [จ้างเขียนสคริปต์ Roblox (Luau) คิดราคายังไง? วิธีคุยสโคปและเช็กงานกันโกง](https://ggsk.dev/guides/roblox-scripting-hiring-guide/)
 
-## Contact
+## Real Shipped Evidence & Credentials
 
-- [LINE (hddlegend)](https://line.me/ti/p/~hddlegend)
+- [Soul Hunt & Official Website](https://soulhunt.ggsk.dev/): Live Roblox Action RPG on [Roblox](https://www.roblox.com/games/74464811278655) plus its bilingual guide website.
+- [Short-Form Video & 3D GFX](https://www.tiktok.com/@hddggsk): Published short-form edits and Blender 3D artwork on [TikTok](https://www.tiktok.com/@hddggsk) and [YouTube](https://www.youtube.com/@hddGGSK).
+- [33 Verified Certificates (19 Cybersecurity)](https://ggsk.dev/#certs): ISC2 CC, AttackIQ Foundations of CTI (Oct 2026), BDE × TH AiPASS × Google for Education AI Toolkit (Aug 2026), NCSA Quantum Readiness (May 2026), NCSA AI CTF 2026, NCX 2024/2025, Google Digital Marketing & E-commerce.
+
+## Direct Contact & Hire Channels
+
+- [LINE (hddlegend)](https://line.me/ti/p/~hddlegend) — Fastest response for free scoping & quote
+- [Fastwork (@ggsk)](https://fastwork.com/user/ggsk) — Platform escrow hiring
 - [Facebook Messenger](https://m.me/hddGGSK)
-- [Fastwork (@ggsk)](https://fastwork.com/user/ggsk)
+- [GitHub (@Harddisk4444)](https://github.com/Harddisk4444)
 - [Email](mailto:nattachaiatc@gmail.com)
